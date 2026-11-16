@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physik K11 – Training für Klausur 2: Kondensator und Teilchen im elektrischen Feld</title>
+<style>
+:root{--bg:#f4f5f9;--card:#fff;--ink:#1b2233;--mut:#5d667a;--line:#dfe3ec;--pri:#2545c9;--pri2:#e8ecfc;--ok:#157a3c;--okbg:#e6f5ec;--bad:#b3261e;--badbg:#fbe9e7;--star:#e99a00;--warn:#8a5a00;--warnbg:#fff4d6}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header.top{background:#16204a;color:#fff;padding:14px 18px}
+header.top .in{max-width:980px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:19px;margin:0;font-weight:650;flex:1 1 280px;line-height:1.3}
+header.top h1 small{display:block;font-weight:400;font-size:14px;opacity:.8}
+.stat{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 12px;font-size:15px;white-space:nowrap}
+.stat b{font-size:17px}
+main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
+h2{font-size:21px;margin:26px 0 10px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:.5em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+button{font:inherit;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;cursor:pointer}
+button:hover{border-color:#b8c0d4}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+button.pri:hover{background:#1c38a8}
+button:disabled{opacity:.45;cursor:not-allowed}
+.opt:disabled,.ord button:disabled{opacity:1;cursor:default}
+button.lnk{border:0;background:none;color:var(--pri);padding:2px 4px;text-decoration:underline;font-size:14px}
+input[type=text],textarea,select{font:inherit;border:1.5px solid #b8c0d4;border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:120px}
+select{max-width:100%}
+.mut{color:var(--mut)}.sm{font-size:14.5px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:650;background:var(--pri2);color:var(--pri);margin-right:6px}
+.badge.a1{background:#e6f5ec;color:#157a3c}.badge.a2{background:#fff0d1;color:#8a5a00}.badge.a3{background:#fbe4ee;color:#a11a55}
+.badge.ctx{background:#eef0f5;color:#3b4560;font-weight:500}
+.mod{display:flex;flex-direction:column;gap:6px}
+.mod.locked{opacity:.55}
+.bar{height:8px;border-radius:8px;background:#e7eaf2;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri)}
+.stars{color:var(--star);letter-spacing:1px}
+.q{font-size:18px}
+.opts{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.opt{text-align:left;display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fff;width:100%}
+.opt .k{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid #b8c0d4;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--mut)}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}.opt.sel .k{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.good .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.optgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:560px){.optgrid{grid-template-columns:1fr}}
+table.sel{border-collapse:collapse;width:100%;margin:10px 0}
+table.sel td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.sel td.mk{width:32px;font-weight:700;text-align:center}
+.okc{color:var(--ok)}.badc{color:var(--bad)}
+.ord{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:7px}
+.ord li{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:11px;padding:8px 10px;background:#fff}
+.ord li span.t{flex:1}
+.ord li button{padding:4px 10px}
+.fb{border-radius:12px;padding:12px 14px;margin:14px 0 6px}
+.fb.ok{background:var(--okbg);border:1px solid #a9d9bb}.fb.no{background:var(--badbg);border:1px solid #efb7b1}
+.fb h4{margin:0 0 6px;font-size:17px}
+.expl{background:#f3f5fb;border-left:4px solid var(--pri);border-radius:6px;padding:10px 12px;margin-top:8px}
+.plot{max-width:460px;width:100%;height:auto;display:block;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:8px}
+.mini{max-width:200px;border:0;margin:0}
+.fig{max-width:560px;width:100%;height:auto;display:block;margin:8px 0}
+.note{background:var(--warnbg);border:1px solid #ecd491;color:#5b3d00;border-radius:10px;padding:9px 12px;font-size:15px}
+details{margin:6px 0}summary{cursor:pointer;font-weight:600}
+table.res{border-collapse:collapse;width:100%;font-size:15.5px}
+table.res th,table.res td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+table.res td.n,table.res th.n{text-align:right}
+ul.tight{margin:.3em 0;padding-left:1.2em}
+.crit label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.crit input{margin-top:5px;transform:scale(1.25)}
+sub,sup{font-size:.72em;line-height:0}
+.f{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+@media print{header.top .row,button{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<h1>Training für die Physik-Klausur 2<small>Klasse 11 · Der Kondensator und geladene Teilchen im elektrischen Feld</small></h1>
+<div class="stat">⭐ <b id="hStars">0</b> <span id="hMax"></span></div>
+<div class="stat">✗ Fehler: <b id="hErr">0</b></div>
+<div class="stat" id="hSave" title="Speicherstatus"></div>
+</div></header>
+<main id="app"></main>
+<input type="file" id="fileIn" style="display:none">
+
+<script>
+"use strict";
+/* ============================================================
+   DATEN 1: Vokabeln (Fachbegriffe), Formelzeichen, Operatoren
+   ============================================================ */
+const VOCAB=[
+// Gruppe A – Kondensator
+["Kondensator","capacitor","Bauteil, das elektrische Ladung und Energie speichert.","A"],
+["Kapazität","capacitance","Sie gibt an, wie viel Ladung ein Kondensator pro Volt speichert (C = Q/U).","A"],
+["Plattenkondensator","parallel-plate capacitor","Kondensator aus zwei parallelen Metallplatten.","A"],
+["Dielektrikum","dielectric","Isolator (z. B. Kunststoff) zwischen den Platten. Er vergrößert die Kapazität.","A"],
+["Polarisation","polarisation","Die Ladungen in einem Isolator verschieben sich ein wenig. Dadurch entsteht ein Gegenfeld.","A"],
+["Ladung","charge","Physikalische Größe Q. Elektronen tragen negative Ladung. Einheit: Coulomb.","A"],
+["Spannung","voltage","Energie pro Ladung (U = W/Q). Sie treibt den Strom an.","A"],
+["elektrische Feldstärke","electric field strength","Kraft pro Ladung (E = F/q). Im Plattenkondensator gilt E = U/d.","A"],
+["homogenes Feld","uniform field","Feld, das überall gleich stark ist und überall die gleiche Richtung hat.","A"],
+["Feldlinie","field line","Linie, die die Richtung der Kraft auf eine positive Ladung zeigt.","A"],
+["Spannungsquelle","voltage source","Gerät (z. B. Batterie oder Netzgerät), das eine Spannung liefert.","A"],
+// Gruppe B – Auf- und Entladung
+["Aufladung","charging","Vorgang, bei dem Ladung auf den Kondensator fließt. Die Spannung am Kondensator steigt.","B"],
+["Entladung","discharging","Vorgang, bei dem die Ladung vom Kondensator über einen Widerstand abfließt.","B"],
+["Stromstärke","current","Ladung, die pro Sekunde fließt (I = ΔQ/Δt).","B"],
+["Widerstand","resistance / resistor","Bauteil, das den Strom begrenzt. Es gilt R = U/I.","B"],
+["Zeitkonstante","time constant","τ = R·C. Nach dieser Zeit ist die Spannung bei der Entladung auf etwa 37 % gesunken.","B"],
+["Halbwertszeit","half-life","Zeit, in der die Spannung (oder die Stromstärke) auf die Hälfte sinkt.","B"],
+["exponentieller Verlauf","exponential curve","In gleichen Zeitabständen ändert sich die Größe immer um den gleichen Faktor.","B"],
+["linearer Verlauf","linear curve","In gleichen Zeitabständen ändert sich die Größe immer um den gleichen Betrag.","B"],
+["Kausalkette","causal chain","Folge von Ursache und Wirkung: A bewirkt B, B bewirkt C …","B"],
+["Messwerterfassung","data logging","Messung mit Sensoren und Computer. Viele Messwerte werden automatisch gespeichert.","B"],
+["Betriebszeit","operating time","Zeit, in der ein Gerät mit der gespeicherten Energie arbeiten kann.","B"],
+// Gruppe C – Teilchen im Feld
+["Glühkathode","hot cathode","Geheizter Draht, der Elektronen aussendet.","C"],
+["Anode","anode","Positive Elektrode. Sie zieht die Elektronen an und beschleunigt sie.","C"],
+["Beschleunigungsspannung","accelerating voltage","Spannung zwischen Kathode und Anode. Sie macht die Elektronen schnell.","C"],
+["Ablenkspannung","deflection voltage","Spannung an den Ablenkplatten. Sie lenkt den Elektronenstrahl zur Seite.","C"],
+["Ablenkung","deflection","Strecke, um die der Strahl von der geraden Bahn abweicht.","C"],
+["Leuchtschirm","fluorescent screen","Schicht, die leuchtet, wenn Elektronen auftreffen.","C"],
+["Trägheitsprinzip","principle of inertia (Newton's 1st law)","Ohne Kraft bleibt ein Körper in Ruhe oder er bewegt sich gleichförmig geradeaus.","C"],
+["Aktionsprinzip","Newton's 2nd law","Eine Kraft bewirkt eine Beschleunigung: F = m·a.","C"],
+["gleichförmige Bewegung","uniform motion","Bewegung mit konstanter Geschwindigkeit.","C"],
+["gleichmäßig beschleunigte Bewegung","uniformly accelerated motion","Bewegung mit konstanter Beschleunigung. Die Geschwindigkeit ändert sich gleichmäßig.","C"],
+["Energieerhaltungssatz","conservation of energy","Energie geht nicht verloren. Sie wird nur von einer Form in eine andere umgewandelt.","C"],
+["waagerechter Wurf","horizontal projectile motion","Ein Körper startet waagerecht und fällt dabei nach unten. Die Bahn ist eine Parabel.","C"]
+];
+const SYMS=[
+["Kapazität","C · Einheit: F (Farad)"],["Ladung","Q · Einheit: C (Coulomb)"],["Spannung","U · Einheit: V (Volt)"],
+["Stromstärke","I · Einheit: A (Ampere)"],["Widerstand","R · Einheit: Ω (Ohm)"],
+["elektrische Feldstärke","E · Einheit: V/m"],["Zeitkonstante","τ · Einheit: s (Sekunde)"],["Energie","W · Einheit: J (Joule)"],
+["elektrische Feldkonstante","ε₀ · Einheit: As/(Vm)"],["Permittivitätszahl (Dielektrikum)","εᵣ · ohne Einheit"]
+];
+const OPS=[
+["nennen / angeben","name, state","Begriffe, Formeln oder Daten aufschreiben – ohne Erklärung.","I","Nenne die Formel für die Kapazität."],
+["beschreiben","describe","Einen Sachverhalt oder eine Beobachtung geordnet und mit Fachwörtern in ganzen Sätzen aufschreiben.","I–II","Beschreibe den Entladevorgang."],
+["skizzieren","sketch","Das Wichtigste übersichtlich zeichnen. Die Zeichnung muss nicht maßstabsgenau sein.","I","Skizziere den Aufbau der Braun'schen Röhre."],
+["zeichnen","draw accurately","Genau und sauber grafisch darstellen: mit Lineal, Achsen, Einheiten und passender Skala.","I","Zeichne das t-U-Diagramm."],
+["berechnen","calculate","Mit einem Ansatz (Formel) beginnen und das Ergebnis ausrechnen. Der Rechenweg muss sichtbar sein.","II","Berechne die gespeicherte Energie."],
+["ermitteln","determine","Ein Ergebnis rechnerisch, grafisch oder experimentell bestimmen.","II","Ermittle die Halbwertszeit aus dem Diagramm."],
+["erklären","explain","Einen Sachverhalt verständlich machen, indem man ihn auf Regeln und Gesetze zurückführt.","II","Erkläre, warum das Dielektrikum die Kapazität vergrößert."],
+["erläutern","explain with details / illustrate","Einen Sachverhalt anschaulich darstellen und mit zusätzlichen Informationen oder Beispielen verständlich machen.","II","Erläutere den Verlauf der Stromstärke."],
+["begründen","justify, give reasons","Gründe oder Argumente für einen Sachverhalt nachvollziehbar aufschreiben.","II","Begründe, warum die Kurve nicht linear ist."],
+["vergleichen","compare","Gemeinsamkeiten und Unterschiede nach Kriterien herausarbeiten.","II","Vergleiche die Bewegung mit dem waagerechten Wurf."],
+["herleiten","derive","Aus bekannten Gesetzen Schritt für Schritt einen neuen Zusammenhang (eine Formel) gewinnen.","II","Leite die Formel für die Ablenkung her."],
+["auswerten","evaluate data","Messwerte oder Daten in einen Zusammenhang bringen und daraus Schlussfolgerungen ziehen.","III","Werte die Messreihe aus."],
+["deuten / interpretieren","interpret","Ergebnisse vor dem Hintergrund einer Fragestellung in einen nachvollziehbaren Zusammenhang bringen.","III","Deute die Fläche unter der Kurve."],
+["beurteilen","assess (factual judgement)","Ein Sachurteil fällen und mit fachlichen Kriterien begründen, z. B. „Die Aussage ist falsch, weil …“.","III","Beurteile die Aussage des Schülers."],
+["bewerten","evaluate (value judgement)","Ein Werturteil fällen und dabei auch Werte und Normen der Gesellschaft berücksichtigen (z. B. Sicherheit, Kosten, Nutzen).","III","Bewerte, ob jede Schule einen Defibrillator haben sollte."]
+];
+
+/* ============================================================
+   Diagramm-Hilfen (SVG)
+   ============================================================ */
+function de(x,n){let s=(n===undefined?String(x):x.toFixed(n));return s.replace('.',',');}
+function plot(o){
+  const W=o.w||440,H=o.h||270,mini=!!o.mini,m=mini?{l:26,r:8,t:8,b:22}:{l:54,r:16,t:14,b:44};
+  const pw=W-m.l-m.r,ph=H-m.t-m.b,X=x=>m.l+x/o.xmax*pw,Y=y=>m.t+ph-y/o.ymax*ph;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" class="plot'+(mini?' mini':'')+'" role="img" aria-label="'+(o.alt||'Diagramm')+'">';
+  if(o.xminor)for(let x=0;x<=o.xmax+1e-9;x+=o.xminor)s+='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="'+m.t+'" y2="'+(m.t+ph)+'" stroke="#e3e7f0" stroke-width="1"/>';
+  if(o.yminor)for(let y=0;y<=o.ymax+1e-9;y+=o.yminor)s+='<line y1="'+Y(y)+'" y2="'+Y(y)+'" x1="'+m.l+'" x2="'+(m.l+pw)+'" stroke="#e3e7f0" stroke-width="1"/>';
+  if(o.xt)for(let x=0;x<=o.xmax+1e-9;x+=o.xt){s+='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="'+m.t+'" y2="'+(m.t+ph+5)+'" stroke="#b9c1d3" stroke-width="1"/><text x="'+X(x)+'" y="'+(m.t+ph+19)+'" font-size="12" text-anchor="middle" fill="#3b4560">'+de(Math.round(x*100)/100)+'</text>';}
+  if(o.yt)for(let y=0;y<=o.ymax+1e-9;y+=o.yt){s+='<line y1="'+Y(y)+'" y2="'+Y(y)+'" x1="'+(m.l-5)+'" x2="'+(m.l+pw)+'" stroke="#b9c1d3" stroke-width="1"/><text x="'+(m.l-8)+'" y="'+(Y(y)+4)+'" font-size="12" text-anchor="end" fill="#3b4560">'+de(Math.round(y*100)/100)+'</text>';}
+  s+='<line x1="'+m.l+'" y1="'+m.t+'" x2="'+m.l+'" y2="'+(m.t+ph)+'" stroke="#1b2233" stroke-width="1.6"/><line x1="'+m.l+'" y1="'+(m.t+ph)+'" x2="'+(m.l+pw)+'" y2="'+(m.t+ph)+'" stroke="#1b2233" stroke-width="1.6"/>';
+  s+='<text x="'+(m.l+pw)+'" y="'+(H-(mini?6:8))+'" font-size="'+(mini?12:13)+'" text-anchor="end" fill="#1b2233">'+o.xl+'</text><text x="'+(mini?4:6)+'" y="'+(m.t+(mini?10:4))+'" font-size="'+(mini?12:13)+'" fill="#1b2233" dominant-baseline="hanging">'+o.yl+'</text>';
+  (o.curves||[]).forEach(c=>{let d='';const N=140;for(let i=0;i<=N;i++){const x=o.xmax*i/N,y=Math.max(0,Math.min(o.ymax,c.f(x)));d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);}
+    s+='<path d="'+d+'" fill="none" stroke="'+(c.col||'#2545c9')+'" stroke-width="2.4"/>';
+    if(c.lab){const lx=c.lx,ly=c.f(lx);s+='<text x="'+(X(lx)+6)+'" y="'+(Y(ly)-6)+'" font-size="14" font-weight="700" fill="'+(c.col||'#2545c9')+'">'+c.lab+'</text>';}});
+  return s+'</svg>';
+}
+const TUBE='<svg viewBox="0 0 560 210" class="fig" role="img" aria-label="Schema einer Braun\'schen Röhre mit fünf nummerierten Teilen">'
++'<path d="M20 70 H330 L520 20 V190 L330 140 H20 Z" fill="#f7f9ff" stroke="#6b7590" stroke-width="2"/>'
++'<path d="M48 92 q8 13 0 26" fill="none" stroke="#c0392b" stroke-width="4"/><line x1="30" y1="92" x2="48" y2="92" stroke="#333"/><line x1="30" y1="118" x2="48" y2="118" stroke="#333"/>'
++'<path d="M40 84 H86 V98 M40 126 H86 V112" fill="none" stroke="#333" stroke-width="2.5"/>'
++'<path d="M130 78 V99 M130 132 V111" stroke="#333" stroke-width="5"/>'
++'<line x1="210" y1="84" x2="290" y2="84" stroke="#333" stroke-width="4"/><line x1="210" y1="126" x2="290" y2="126" stroke="#333" stroke-width="4"/>'
++'<line x1="516" y1="26" x2="516" y2="184" stroke="#1d9a4b" stroke-width="5"/>'
++'<path d="M58 105 H210 Q255 105 290 97 L516 44" fill="none" stroke="#2545c9" stroke-width="2" stroke-dasharray="6 4"/>'
++'<g font-size="15" font-weight="700" fill="#16204a"><circle cx="34" cy="150" r="12" fill="#fff" stroke="#16204a"/><text x="34" y="155" text-anchor="middle">1</text><line x1="38" y1="139" x2="46" y2="120" stroke="#16204a"/>'
++'<circle cx="80" cy="48" r="12" fill="#fff" stroke="#16204a"/><text x="80" y="53" text-anchor="middle">2</text><line x1="80" y1="60" x2="80" y2="82" stroke="#16204a"/>'
++'<circle cx="130" cy="170" r="12" fill="#fff" stroke="#16204a"/><text x="130" y="175" text-anchor="middle">3</text><line x1="130" y1="158" x2="130" y2="134" stroke="#16204a"/>'
++'<circle cx="250" cy="48" r="12" fill="#fff" stroke="#16204a"/><text x="250" y="53" text-anchor="middle">4</text><line x1="250" y1="60" x2="250" y2="82" stroke="#16204a"/>'
++'<circle cx="540" cy="105" r="12" fill="#fff" stroke="#16204a"/><text x="540" y="110" text-anchor="middle">5</text></g></svg>';
+const PATHFIG='<svg viewBox="0 0 520 190" class="fig" role="img" aria-label="Elektron tritt von links in einen Plattenkondensator ein">'
++'<rect x="150" y="30" width="200" height="8" fill="#c0392b"/><text x="250" y="22" text-anchor="middle" font-size="14" fill="#c0392b">+ + + + + + +</text>'
++'<rect x="150" y="150" width="200" height="8" fill="#2545c9"/><text x="250" y="178" text-anchor="middle" font-size="14" fill="#2545c9">– – – – – – –</text>'
++'<line x1="20" y1="95" x2="140" y2="95" stroke="#1b2233" stroke-width="2"/><path d="M140 95 l-10 -5 v10 z" fill="#1b2233"/><circle cx="20" cy="95" r="6" fill="#1b2233"/><text x="20" y="80" font-size="14" text-anchor="middle">e⁻</text><text x="85" y="88" font-size="14" text-anchor="middle">v</text>'
++'<text x="430" y="60" font-size="15" fill="#5d667a">?</text><text x="250" y="100" text-anchor="middle" font-size="14" fill="#5d667a">homogenes Feld</text>'
++'<line x1="150" y1="118" x2="350" y2="118" stroke="#5d667a" stroke-width="1"/><text x="250" y="134" text-anchor="middle" font-size="13" fill="#5d667a">Länge l</text></svg>';
+const exp=Math.exp;
+const fig={
+ qU:()=>plot({xmax:2000,ymax:200,xt:500,yt:50,xminor:100,yminor:10,xl:'U in V',yl:'Q in mC',alt:'Q-U-Diagramm: Gerade durch den Ursprung',curves:[{f:x=>0.1*x}]}),
+ th:()=>plot({xmax:10,ymax:10,xt:1,yt:2,xminor:0.5,yminor:1,xl:'t in s',yl:'U in V',alt:'Entladekurve',curves:[{f:x=>10*exp(-x*Math.LN2/2)}]}),
+ abc:()=>plot({xmax:10,ymax:10,xt:2,yt:2,xminor:1,yminor:1,xl:'t in s',yl:'U in V',alt:'Drei Entladekurven A, B und C',curves:[{f:x=>10*exp(-x/1),col:'#b3261e',lab:'A',lx:0.9},{f:x=>10*exp(-x/2),col:'#157a3c',lab:'B',lx:2.2},{f:x=>10*exp(-x/5),col:'#2545c9',lab:'C',lx:4.6}]}),
+ mini:(f)=>plot({mini:1,w:200,h:130,xmax:10,ymax:10,xl:'t',yl:'U',curves:[{f}]})
+};
+
+/* ============================================================
+   DATEN 2: Aufgaben zu den drei Themen (AFB I–III)
+   type: mc | num | sel | order | open
+   ============================================================ */
+const GK=['gleich','größer','kleiner'];
+const Q=[
+/* ---------- Thema 1: Kondensator als Energiespeicher ---------- */
+{id:'k1a1',m:'k1',afb:1,t:'Definition der Kapazität',type:'mc',q:'Was gibt die <b>Kapazität</b> C eines Kondensators an?',
+ o:['Wie viel Ladung der Kondensator pro Volt Spannung speichert: <span class="f">C = Q/U</span>','Wie viel Spannung man pro Ladung braucht: <span class="f">C = U/Q</span>','Wie viel Energie der Kondensator pro Sekunde abgibt','Wie groß der Widerstand zwischen den Platten ist'],
+ x:'Die Kapazität ist der Quotient aus Ladung und Spannung: <span class="f">C = Q/U</span>. Ein Kondensator mit großer Kapazität speichert bei gleicher Spannung mehr Ladung.'},
+{id:'k1a2',m:'k1',afb:1,t:'Einheit Farad',type:'mc',q:'Welche Einheit hat die Kapazität?',
+ o:['1 F = 1 C/V (Coulomb pro Volt)','1 F = 1 V/A (Volt pro Ampere)','1 F = 1 J/C (Joule pro Coulomb)','1 F = 1 A·s (Amperesekunde)'],
+ x:'Aus <span class="f">C = Q/U</span> folgt die Einheit Coulomb pro Volt. Sie heißt Farad: 1 F = 1 C/V. In der Praxis sind die Werte oft klein: µF, nF, pF.'},
+{id:'k1a3',m:'k1',afb:1,t:'Abhängigkeit von Fläche und Abstand',type:'sel',q:'Für den Plattenkondensator gilt <span class="f">C = ε₀·εᵣ·A/d</span>. Wie ändert sich die Kapazität?',
+ opts:['halb so groß','gleich groß','doppelt so groß','dreimal so groß','viermal so groß'],
+ rows:[['Die Plattenfläche A wird verdoppelt.',2],['Der Plattenabstand d wird verdoppelt.',0],['Ein Dielektrikum mit εᵣ = 3 füllt den Kondensator aus (vorher Luft).',3]],
+ x:'C ist proportional zur Fläche A (doppelte Fläche → doppelte Kapazität) und antiproportional zum Abstand d (doppelter Abstand → halbe Kapazität). Ein Dielektrikum vergrößert C um den Faktor εᵣ.'},
+{id:'k1a4',m:'k1',afb:1,t:'Ladung berechnen',type:'num',q:'Ein Kondensator hat die Kapazität C = 100 µF. Er wird auf U = 12 V geladen. Berechne die gespeicherte Ladung Q.',ans:1.2,tol:0.02,unit:'mC',
+ x:'<span class="f">Q = C·U = 100·10⁻⁶ F · 12 V = 1,2·10⁻³ C = 1,2 mC</span>'},
+{id:'k1a5',m:'k1',afb:1,t:'Formel für die Energie',type:'mc',q:'Mit welcher Formel berechnet man die Energie, die in einem Kondensator gespeichert ist?',
+ o:['<span class="f">W = ½·C·U²</span>','<span class="f">W = C·U²</span>','<span class="f">W = ½·C·U</span>','<span class="f">W = Q·U</span>'],
+ x:'<span class="f">W = ½·C·U² = ½·Q·U</span>. Der Faktor ½ kommt daher, dass die Spannung beim Laden von 0 auf U steigt.'},
+{id:'k1a6',m:'k1',afb:1,t:'Fläche im Q-U-Diagramm',type:'mc',q:'Welche Bedeutung hat die <b>Fläche unter der Geraden</b> im Ladung-Spannung-Diagramm eines Kondensators?',
+ o:['Sie entspricht der gespeicherten Energie.','Sie entspricht der Kapazität.','Sie entspricht der Stromstärke.','Sie entspricht der Ladezeit.'],
+ x:'Die Fläche ist ein Dreieck mit den Seiten Q und U: <span class="f">W = ½·Q·U</span>. Das ist die gespeicherte Energie. (Die <i>Steigung</i> der Geraden ist die Kapazität.)'},
+{id:'k1a7',m:'k1',afb:1,t:'Was ist ein Dielektrikum?',type:'mc',q:'Was ist ein <b>Dielektrikum</b>?',
+ o:['Ein Isolator zwischen den Platten, der die Kapazität vergrößert','Ein Metall, das die Platten leitend verbindet','Eine Spannungsquelle für den Kondensator','Ein Messgerät für die Feldstärke'],
+ x:'Ein Dielektrikum ist ein Isolator (z. B. Kunststoff, Glas, Keramik). Es wird im Feld polarisiert und vergrößert die Kapazität um den Faktor εᵣ.'},
+
+{id:'k1b1',m:'k1',afb:2,ctx:'Kamerablitz',t:'Energie im Kamerablitz',type:'num',q:'Der Blitz einer Kamera hat einen Kondensator mit C = 150 µF. Er wird auf U = 300 V geladen. Berechne die gespeicherte Energie.',ans:6.75,tol:0.02,unit:'J',
+ x:'<span class="f">W = ½·C·U² = ½ · 150·10⁻⁶ F · (300 V)² = 6,75 J</span>. Diese Energie wird in etwa 1 ms abgegeben – deshalb ist der Blitz so hell.'},
+{id:'k1b2',m:'k1',afb:2,t:'Kapazität eines Plattenkondensators',type:'num',q:'Ein Plattenkondensator (in Luft) hat die Plattenfläche A = 400 cm² und den Plattenabstand d = 2,0 mm. Berechne die Kapazität. <span class="mut">(ε₀ = 8,854·10⁻¹² As/(Vm))</span>',ans:177,tol:0.03,unit:'pF',
+ x:'Zuerst umrechnen: A = 400 cm² = 0,040 m²; d = 2,0 mm = 0,0020 m.<br><span class="f">C = ε₀·A/d = 8,854·10⁻¹² · 0,040 / 0,0020 F = 1,77·10⁻¹⁰ F = 177 pF</span>'},
+{id:'k1b3',m:'k1',afb:2,t:'Dielektrikum – Quelle angeschlossen',type:'sel',q:'Ein Plattenkondensator bleibt <b>mit der Spannungsquelle verbunden</b>. Jetzt wird ein Dielektrikum eingeschoben. Wie ändern sich die Größen?',
+ opts:['bleibt gleich','wird größer','wird kleiner'],
+ rows:[['Spannung U',0],['Kapazität C',1],['Ladung Q',1],['Feldstärke E',0],['Energie W',1]],
+ x:'Die Quelle hält die Spannung U konstant. Die Kapazität wird größer (Faktor εᵣ). Wegen <span class="f">Q = C·U</span> fließt zusätzliche Ladung auf die Platten. <span class="f">E = U/d</span> bleibt gleich. <span class="f">W = ½·C·U²</span> wird größer.'},
+{id:'k1b4',m:'k1',afb:2,t:'Dielektrikum – Quelle abgetrennt',type:'sel',q:'Ein geladener Plattenkondensator wird <b>von der Spannungsquelle getrennt</b>. Danach wird ein Dielektrikum eingeschoben. Wie ändern sich die Größen?',
+ opts:['bleibt gleich','wird größer','wird kleiner'],
+ rows:[['Ladung Q',0],['Kapazität C',1],['Spannung U',2],['Feldstärke E',2],['Energie W',2]],
+ x:'Ohne Quelle kann keine Ladung zu- oder abfließen: Q bleibt gleich. C wird größer. Deshalb wird <span class="f">U = Q/C</span> kleiner, <span class="f">E = U/d</span> wird kleiner und <span class="f">W = ½·Q·U</span> wird kleiner.'},
+{id:'k1b5',m:'k1',afb:2,t:'Messwerte auswerten: C und d',type:'mc',q:'Eine Gruppe misst die Kapazität bei verschiedenen Plattenabständen:<br><table class="res" style="max-width:420px"><tr><th>d in mm</th><td>1,0</td><td>2,0</td><td>4,0</td><td>8,0</td></tr><tr><th>C in pF</th><td>354</td><td>177</td><td>89</td><td>44</td></tr></table>Mit welcher Auswertung kann man <span class="f">C ~ 1/d</span> bestätigen?',
+ o:['Das Produkt C·d ist (ungefähr) konstant: 354; 354; 356; 352 pF·mm.','Der Quotient C/d ist konstant.','Die Summe C + d ist konstant.','Die Differenz von zwei Nachbarwerten von C ist immer gleich.'],
+ x:'Antiproportional bedeutet: doppelter Abstand → halbe Kapazität. Dann ist das Produkt <span class="f">C·d</span> konstant. Hier: 354 · 1 ≈ 177 · 2 ≈ 89 · 4 ≈ 44 · 8. Man kann auch C über 1/d zeichnen: Es entsteht eine Ursprungsgerade.'},
+{id:'k1b6',m:'k1',afb:2,ctx:'Defibrillator',t:'Energie aus dem Q-U-Diagramm',type:'num',fig:'qU',q:'Das Diagramm gehört zum Kondensator eines Defibrillators. Der Kondensator wird auf 1500 V geladen. Bestimme die gespeicherte Energie aus der Fläche unter der Geraden.',ans:112.5,tol:0.03,unit:'J',
+ x:'Bei U = 1500 V liest man Q = 150 mC = 0,150 C ab. Die Fläche ist ein Dreieck:<br><span class="f">W = ½·Q·U = ½ · 0,150 C · 1500 V = 112,5 J</span>'},
+{id:'k1b7',m:'k1',afb:2,ctx:'Defibrillator',t:'Ladespannung des Defibrillators',type:'num',q:'Ein Defibrillator soll einen Schock mit der Energie W = 150 J abgeben. Sein Kondensator hat C = 100 µF. Berechne die Spannung, auf die man den Kondensator mindestens laden muss.',ans:1732,tol:0.02,unit:'V',
+ x:'<span class="f">W = ½·C·U²</span> nach U umstellen:<br><span class="f">U = √(2·W/C) = √(2 · 150 J / 100·10⁻⁶ F) ≈ 1732 V ≈ 1,7 kV</span>'},
+
+{id:'k1c1',m:'k1',afb:3,ctx:'Defibrillator',t:'Aussage beurteilen: doppelte Spannung',type:'mc',q:'Eine Schülerin sagt: <i>„Wenn man den Kondensator des Defibrillators auf die doppelte Spannung lädt, speichert er doppelt so viel Energie.“</i><br><b>Beurteile</b> diese Aussage. Welche Antwort ist fachlich richtig?',
+ o:['Die Aussage ist falsch. Wegen <span class="f">W = ½·C·U²</span> ist die Energie bei doppelter Spannung viermal so groß.','Die Aussage ist richtig, denn die Energie ist proportional zur Spannung.','Die Aussage ist falsch. Die Energie hängt nur von der Kapazität ab und nicht von der Spannung.','Die Aussage ist richtig, denn bei doppelter Spannung ist auch die Ladung doppelt so groß.'],
+ x:'Ein Sachurteil braucht eine fachliche Begründung. Hier: Die Energie hängt quadratisch von der Spannung ab (<span class="f">W ~ U²</span>). Doppelte Spannung → doppelte Ladung <i>und</i> doppelte Spannung → vierfache Energie.'},
+{id:'k1c2',m:'k1',afb:3,t:'Erläutern: Dielektrikum ohne Quelle',type:'open',q:'Ein geladener Plattenkondensator ist von der Spannungsquelle getrennt. Man schiebt ein Dielektrikum zwischen die Platten.<br><b>Erläutere</b>, warum die Spannung am Kondensator kleiner wird.',
+ model:'Der Kondensator ist von der Quelle getrennt. Deshalb kann keine Ladung zu- oder abfließen: Die Ladung Q bleibt konstant. Im Dielektrikum verschieben sich die Ladungen ein wenig (Polarisation). Dadurch entsteht ein Gegenfeld, und das elektrische Feld zwischen den Platten wird schwächer. Wegen U = E·d wird die Spannung kleiner. (Andere Formulierung: Die Kapazität wird größer, also wird U = Q/C kleiner.)',
+ crit:['Ich habe geschrieben, dass die Ladung Q konstant bleibt (weil die Quelle abgetrennt ist).','Ich habe die Polarisation des Dielektrikums genannt (Gegenfeld → das Feld E wird schwächer) <u>oder</u> erklärt, dass die Kapazität C größer wird.','Ich habe mit einer Formel begründet, dass U kleiner wird (U = E·d oder U = Q/C).'],
+ x:'Bei „erläutern“ reicht ein Satz nicht. Du brauchst eine Kette: Bedingung (Q konstant) → Ursache (Polarisation, Gegenfeld) → Folge (E kleiner, also U kleiner).'},
+{id:'k1c3',m:'k1',afb:3,t:'Woher kommt die Energie?',type:'mc',q:'Ein geladener Kondensator ist von der Quelle getrennt. Man zieht das Dielektrikum <b>heraus</b>. Dabei wird die gespeicherte Energie größer (Q bleibt gleich, U steigt). Woher kommt diese Energie?',
+ o:['Man muss beim Herausziehen mechanische Arbeit verrichten, weil das Feld das Dielektrikum in den Kondensator hineinzieht.','Die Energie kommt aus der Spannungsquelle.','Die Energie entsteht aus dem Nichts, weil sich die Kapazität ändert.','Das Dielektrikum gibt Wärme an den Kondensator ab.'],
+ x:'Energieerhaltung: Energie kann nicht aus dem Nichts entstehen. Die Quelle ist abgetrennt. Das Feld zieht das polarisierte Dielektrikum an. Wer es herauszieht, arbeitet gegen diese Kraft. Diese mechanische Arbeit wird als elektrische Energie gespeichert.'},
+{id:'k1c4',m:'k1',afb:3,ctx:'Kondensatormikrofon',t:'Kondensatormikrofon',type:'mc',q:'In einem Kondensatormikrofon ist eine Platte eine dünne Membran. Die Ladung auf den Platten ist (fast) konstant. Schall drückt die Membran näher an die andere Platte. Was passiert?',
+ o:['Der Abstand wird kleiner → C wird größer → <span class="f">U = Q/C</span> wird kleiner. So wird Schall zu einem Spannungssignal.','Der Abstand wird kleiner → C wird kleiner → U wird größer.','Der Abstand wird kleiner → C wird größer → U wird größer.','Die Spannung ändert sich nicht, weil die Ladung konstant ist.'],
+ x:'<span class="f">C = ε₀·A/d</span>: kleiner Abstand → größere Kapazität. Bei konstanter Ladung gilt <span class="f">U = Q/C</span>: Die Spannung sinkt. Wenn die Membran schwingt, schwankt die Spannung im Takt des Schalls.'},
+{id:'k1c5',m:'k1',afb:3,t:'Begründen: der Faktor ½',type:'open',fig:'qU',q:'Ein Kondensator wird auf die Spannung U geladen und trägt dann die Ladung Q. Ein Schüler rechnet die Energie mit <span class="f">W = Q·U</span>.<br><b>Begründe</b>, warum richtig <span class="f">W = ½·Q·U</span> gilt. Benutze das Q-U-Diagramm.',
+ model:'Beim Laden ist die Spannung nicht von Anfang an U. Sie steigt mit der Ladung von 0 bis U (U ist proportional zu Q). Die ersten Ladungsportionen werden gegen eine kleine Spannung transportiert, die letzten gegen die volle Spannung U. Im Mittel ist die Spannung U/2. Im Q-U-Diagramm ist die Energie die Fläche unter der Geraden. Diese Fläche ist ein Dreieck und kein Rechteck: W = ½·Q·U.',
+ crit:['Ich habe geschrieben, dass die Spannung beim Laden von 0 bis U ansteigt (proportional zur Ladung).','Ich habe erklärt, dass die Ladung im Mittel nur gegen die Spannung U/2 transportiert wird (oder: am Anfang wenig Energie pro Ladung, am Ende viel).','Ich habe die Fläche im Diagramm benutzt: Dreieck statt Rechteck → Faktor ½.'],
+ x:'Q·U wäre die Fläche des ganzen Rechtecks. Das würde bedeuten: Die Spannung ist während des ganzen Ladens schon U. Das stimmt nicht.'},
+{id:'k1c6',m:'k1',afb:3,ctx:'Defibrillator',t:'Folienkondensator im Defibrillator',type:'num',q:'Der Kondensator eines Defibrillators hat C = 100 µF. Er besteht aus zwei Metallfolien mit einer Kunststofffolie dazwischen (Dicke d = 10 µm, εᵣ = 2,2). Berechne die Fläche A der Folien. <span class="mut">(ε₀ = 8,854·10⁻¹² As/(Vm))</span>',ans:51.3,tol:0.03,unit:'m²',
+ x:'<span class="f">C = ε₀·εᵣ·A/d</span> nach A umstellen:<br><span class="f">A = C·d/(ε₀·εᵣ) = 100·10⁻⁶ · 10·10⁻⁶ / (8,854·10⁻¹² · 2,2) m² ≈ 51 m²</span><br>Das ist so groß wie ein Klassenzimmer! Deshalb wickelt man die Folien zu einer Rolle auf.'},
+
+/* ---------- Thema 2: Auf- und Entladung ---------- */
+{id:'k2a1',m:'k2',afb:1,t:'Zeitkonstante',type:'mc',q:'Wie berechnet man die <b>Zeitkonstante</b> τ eines Stromkreises mit Widerstand R und Kondensator C?',
+ o:['<span class="f">τ = R·C</span>','<span class="f">τ = R/C</span>','<span class="f">τ = C/R</span>','<span class="f">τ = R + C</span>'],
+ x:'<span class="f">τ = R·C</span>. Einheiten-Probe: Ω·F = (V/A)·(As/V) = s. Großer Widerstand oder große Kapazität → der Vorgang dauert länger.'},
+{id:'k2a2',m:'k2',afb:1,t:'Bedeutung der Zeitkonstante',type:'mc',q:'Ein Kondensator wird entladen. Wie groß ist die Spannung nach der Zeit t = τ?',
+ o:['etwa 37 % des Anfangswerts','genau 50 % des Anfangswerts','etwa 63 % des Anfangswerts','0 V – der Kondensator ist leer'],
+ x:'<span class="f">U(τ) = U₀·e⁻¹ ≈ 0,37·U₀</span>. Nach einer Zeitkonstante sind noch etwa 37 % der Spannung da. (50 % gehört zur Halbwertszeit. 63 % gilt beim <i>Aufladen</i>.)'},
+{id:'k2a3',m:'k2',afb:1,t:'Diagramm: Aufladung',type:'mcfig',q:'Welches Diagramm zeigt die Spannung am Kondensator beim <b>Aufladen</b>?',
+ o:[x=>10*(1-exp(-x/2)),x=>10*exp(-x/2),x=>10-x,x=>x],
+ x:'Beim Aufladen steigt die Spannung am Anfang schnell und dann immer langsamer. Sie nähert sich der Spannung der Quelle: <span class="f">U(t) = U₀·(1 − e<sup>−t/τ</sup>)</span>. Die fallende gekrümmte Kurve gehört zur Entladung.'},
+{id:'k2a4',m:'k2',afb:1,t:'Fläche im t-I-Diagramm',type:'mc',q:'Welche Bedeutung hat die <b>Fläche unter der Kurve</b> im Zeit-Stromstärke-Diagramm?',
+ o:['Sie entspricht der geflossenen Ladung Q.','Sie entspricht der Energie W.','Sie entspricht der Spannung U.','Sie entspricht dem Widerstand R.'],
+ x:'Stromstärke ist Ladung pro Zeit: <span class="f">I = ΔQ/Δt</span>, also <span class="f">ΔQ = I·Δt</span>. „Stromstärke mal Zeit“ ist die Fläche im t-I-Diagramm.'},
+{id:'k2a5',m:'k2',afb:1,t:'Entladung beschreiben',type:'sel',q:'Ein geladener Kondensator wird über einen Widerstand entladen. Ergänze die Beschreibung.',
+ opts:['maximal','null','wird kleiner','wird größer'],
+ rows:[['Zu Beginn ist die Spannung am Kondensator …',0],['Zu Beginn ist die Stromstärke …',0],['Mit der Zeit: Die Stromstärke …',2],['Nach sehr langer Zeit ist die Spannung fast …',1]],
+ x:'Am Anfang ist die Spannung maximal. Deshalb ist auch die Stromstärke maximal (<span class="f">I = U/R</span>). Beide nehmen dann exponentiell ab und gehen gegen null.'},
+{id:'k2a6',m:'k2',afb:1,t:'Aufladung beschreiben',type:'sel',q:'Ein leerer Kondensator wird über einen Widerstand aufgeladen. Wie verhalten sich die Größen während des Aufladens?',
+ opts:['steigt','sinkt','bleibt konstant'],
+ rows:[['Spannung am Kondensator U<sub>C</sub>',0],['Stromstärke I',1],['Spannung am Widerstand U<sub>R</sub>',1],['Ladung Q auf dem Kondensator',0],['Spannung der Quelle U₀',2]],
+ x:'Es gilt immer <span class="f">U₀ = U<sub>C</sub> + U<sub>R</sub></span>. Der Kondensator wird voller: Q und U<sub>C</sub> steigen. Für den Widerstand bleibt weniger Spannung: U<sub>R</sub> sinkt, und damit sinkt <span class="f">I = U<sub>R</sub>/R</span>.'},
+{id:'k2a7',m:'k2',afb:1,t:'Sensoren richtig anschließen',type:'mc',q:'Du untersuchst die Entladung mit digitaler Messwerterfassung. Wie musst du die Sensoren anschließen?',
+ o:['Spannungssensor parallel zum Kondensator, Stromsensor in Reihe mit dem Widerstand','Spannungssensor in Reihe mit dem Kondensator, Stromsensor parallel zum Widerstand','Beide Sensoren parallel zum Kondensator','Beide Sensoren in Reihe mit dem Kondensator'],
+ x:'Spannung misst man immer <b>parallel</b> zum Bauteil. Stromstärke misst man immer <b>in Reihe</b>. Zur Schaltung gehören außerdem: Spannungsquelle, Widerstand, Kondensator und ein Umschalter (Laden ↔ Entladen).'},
+{id:'k2a8',m:'k2',afb:1,t:'Halbwertszeit',type:'mc',q:'Bei einer Entladung ist die Halbwertszeit T<sub>H</sub> = 3 s. Am Anfang ist U = 8 V. Wie groß ist die Spannung nach 6 s?',
+ o:['2 V','4 V','0 V','1 V'],
+ x:'In jeder Halbwertszeit halbiert sich die Spannung: 8 V → (nach 3 s) 4 V → (nach 6 s) 2 V. Der Kondensator ist nach zwei Halbwertszeiten <i>nicht</i> leer.'},
+
+{id:'k2b1',m:'k2',afb:2,t:'Zeitkonstante berechnen',type:'num',q:'Ein Kondensator mit C = 470 µF wird über einen Widerstand R = 10 kΩ entladen. Berechne die Zeitkonstante.',ans:4.7,tol:0.02,unit:'s',
+ x:'<span class="f">τ = R·C = 10 000 Ω · 470·10⁻⁶ F = 4,7 s</span>'},
+{id:'k2b2',m:'k2',afb:2,t:'Halbwertszeit berechnen',type:'num',q:'Für eine Entladung gilt τ = 4,7 s. Berechne die Halbwertszeit T<sub>H</sub>.',ans:3.26,tol:0.02,unit:'s',
+ x:'Ansatz: <span class="f">½·U₀ = U₀·e<sup>−T<sub>H</sub>/τ</sup></span> ⇒ <span class="f">T<sub>H</sub> = τ·ln 2 = 4,7 s · 0,693 ≈ 3,26 s</span>'},
+{id:'k2b3',m:'k2',afb:2,t:'Halbwertszeit ablesen',type:'num',fig:'th',q:'Das Diagramm zeigt die Entladung eines Kondensators. Bestimme die Halbwertszeit grafisch.',ans:2.0,atol:0.2,unit:'s',
+ x:'Anfangswert: 10 V. Die Hälfte ist 5 V. Die Kurve erreicht 5 V bei t = 2,0 s. Kontrolle: Bei 4,0 s sind es 2,5 V (wieder die Hälfte). Also <span class="f">T<sub>H</sub> = 2,0 s</span>.'},
+{id:'k2b4',m:'k2',afb:2,t:'Kausalkette der Entladung',type:'order',q:'Warum wird die Entladung immer langsamer? Bringe die Schritte der <b>Kausalkette</b> in die richtige Reihenfolge.',
+ items:['Der geladene Kondensator hat die Spannung U.','Die Spannung treibt einen Strom durch den Widerstand: I = U/R.','Durch den Strom fließt Ladung vom Kondensator ab.','Die Ladung Q auf dem Kondensator wird kleiner.','Deshalb wird die Spannung U = Q/C kleiner.','Die Stromstärke wird kleiner: Die Ladung fließt jetzt langsamer ab.'],
+ x:'Spannung → Strom → abfließende Ladung → kleinere Spannung → kleinerer Strom … Die Abnahme ist immer proportional zum aktuellen Wert. Genau das ergibt eine Exponentialfunktion.'},
+{id:'k2b5',m:'k2',afb:2,t:'Exponentiellen Verlauf nachweisen',type:'mc',q:'Messwerte einer Entladung:<br><table class="res" style="max-width:460px"><tr><th>t in s</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th>U in V</th><td>12,0</td><td>8,0</td><td>5,3</td><td>3,6</td><td>2,4</td></tr></table>Wie kann man <b>nachweisen</b>, dass der Verlauf exponentiell ist?',
+ o:['Der Quotient von zwei Nachbarwerten ist konstant: 8,0/12,0 ≈ 5,3/8,0 ≈ 3,6/5,3 ≈ 2,4/3,6 ≈ 0,67.','Die Differenz von zwei Nachbarwerten ist konstant.','Die Spannung wird immer kleiner. Das genügt als Nachweis.','Das Produkt t·U ist konstant.'],
+ x:'Exponentiell bedeutet: In gleichen Zeitabständen ändert sich der Wert um den gleichen <b>Faktor</b> (hier ≈ 0,67). Bei einem linearen Verlauf wäre die <b>Differenz</b> konstant. „Wird kleiner“ gilt für beide Fälle und ist kein Nachweis.'},
+{id:'k2b6',m:'k2',afb:2,t:'Kurven zuordnen',type:'sel',fig:'abc',q:'Derselbe Kondensator (C = 1000 µF) wird über drei verschiedene Widerstände entladen. Ordne die Kurven zu.',
+ opts:['R = 1 kΩ','R = 2 kΩ','R = 5 kΩ'],rows:[['Kurve A',0],['Kurve B',1],['Kurve C',2]],
+ x:'Kleiner Widerstand → großer Strom → schnelle Entladung. τ = R·C: A: 1 s, B: 2 s, C: 5 s. Kontrolle im Diagramm: Bei t = τ ist die Spannung auf 37 % (3,7 V) gesunken.'},
+{id:'k2b7',m:'k2',afb:2,t:'Entladezeit berechnen',type:'num',q:'Ein Kondensator wird entladen: U₀ = 9,0 V, τ = 4,7 s. Berechne die Zeit, nach der die Spannung auf 3,0 V gesunken ist.',ans:5.16,tol:0.02,unit:'s',
+ x:'<span class="f">U(t) = U₀·e<sup>−t/τ</sup></span> ⇒ <span class="f">3,0 = 9,0·e<sup>−t/τ</sup></span> ⇒ <span class="f">t = τ·ln(9,0/3,0) = 4,7 s · ln 3 ≈ 5,16 s</span>'},
+{id:'k2b8',m:'k2',afb:2,t:'Ladung aus dem t-I-Diagramm',type:'num',q:'In einem t-I-Diagramm entspricht ein Kästchen 0,5 mA (hoch) und 1 s (breit). Die Fläche unter der Entladekurve besteht aus etwa 24 Kästchen. Bestimme die Ladung, die geflossen ist.',ans:12,tol:0.02,unit:'mC',
+ x:'Ein Kästchen entspricht <span class="f">0,5 mA · 1 s = 0,5 mC</span>. Also <span class="f">Q ≈ 24 · 0,5 mC = 12 mC</span>.'},
+{id:'k2b9',m:'k2',afb:2,t:'Einfluss von R und C',type:'sel',q:'Begründe den Einfluss von R und C auf die Dauer der Entladung. Ergänze die Sätze.',
+ opts:['kleiner','größer','länger','kürzer','mehr','weniger'],
+ rows:[['Größerer Widerstand → die Stromstärke ist …',0],['… deshalb dauert die Entladung …',2],['Größere Kapazität → bei gleicher Spannung ist … Ladung gespeichert',4],['… deshalb dauert die Entladung …',2]],
+ x:'<span class="f">I = U/R</span>: Ein großer Widerstand lässt nur einen kleinen Strom zu, die Ladung fließt langsam ab. <span class="f">Q = C·U</span>: Eine große Kapazität speichert viel Ladung, es muss mehr abfließen. Beides macht <span class="f">τ = R·C</span> größer.'},
+{id:'k2b10',m:'k2',afb:2,t:'Ladezeit bis 90 %',type:'num',q:'Ein Kondensator wird aufgeladen (τ = 4,7 s). Berechne die Zeit, nach der er 90 % der Endspannung erreicht hat.',ans:10.8,tol:0.02,unit:'s',
+ x:'<span class="f">U(t) = U₀·(1 − e<sup>−t/τ</sup>)</span> ⇒ <span class="f">0,90 = 1 − e<sup>−t/τ</sup></span> ⇒ <span class="f">e<sup>−t/τ</sup> = 0,10</span> ⇒ <span class="f">t = τ·ln 10 ≈ 4,7 s · 2,30 ≈ 10,8 s</span>'},
+
+{id:'k2c1',m:'k2',afb:3,ctx:'Uhr mit Superkondensator',t:'Betriebszeit abschätzen',type:'num',q:'Eine Uhr in einem Messgerät wird bei Stromausfall von einem Superkondensator versorgt: C = 1,0 F, Anfangsspannung 5,0 V. Die Uhr verhält sich wie ein Widerstand R = 1,0 MΩ. Sie arbeitet, solange die Spannung mindestens 2,0 V ist. Schätze die Betriebszeit ab.',ans:10.6,tol:0.03,unit:'Tage',
+ x:'<span class="f">τ = R·C = 1,0·10⁶ Ω · 1,0 F = 1,0·10⁶ s</span><br><span class="f">2,0 = 5,0·e<sup>−t/τ</sup></span> ⇒ <span class="f">t = τ·ln(5,0/2,0) ≈ 9,2·10⁵ s</span><br>Umrechnen: <span class="f">9,2·10⁵ s / 86 400 s ≈ 10,6 Tage</span>'},
+{id:'k2c2',m:'k2',afb:3,ctx:'Defibrillator',t:'Energie beim Schock',type:'mc',q:'Der Kondensator eines Defibrillators entlädt sich über den Körper des Patienten. Das Gerät beendet den Stromstoß, wenn die Spannung auf die <b>Hälfte</b> gesunken ist. Wie viel Prozent der gespeicherten Energie wurden bis dahin abgegeben?',
+ o:['75 %','50 %','25 %','100 %'],
+ x:'<span class="f">W = ½·C·U²</span>: Bei halber Spannung ist nur noch ¼ der Energie im Kondensator (½² = ¼). Also wurden ¾ = 75 % abgegeben. Die Spannung halbiert sich – die Energie nicht!'},
+{id:'k2c3',m:'k2',afb:3,t:'Begründen: nicht linear',type:'open',q:'<b>Begründe</b> mit einer Kausalkette, warum die Spannung bei der Entladung eines Kondensators <b>nicht linear</b>, sondern exponentiell abnimmt.',
+ model:'Die Spannung am Kondensator treibt den Strom durch den Widerstand: I = U/R. Durch den Strom fließt Ladung ab. Die Ladung Q wird kleiner, und deshalb wird auch die Spannung U = Q/C kleiner. Eine kleinere Spannung bedeutet aber eine kleinere Stromstärke. Die Ladung fließt also immer langsamer ab. Bei einem linearen Verlauf müsste pro Sekunde immer gleich viel Ladung abfließen (konstanter Strom). Hier ist die Abnahme proportional zum aktuellen Wert – das ergibt einen exponentiellen Verlauf.',
+ crit:['Ich habe geschrieben: Die Spannung bestimmt die Stromstärke (I = U/R).','Ich habe geschrieben: Der Strom lässt Ladung abfließen, dadurch sinkt die Spannung (U = Q/C).','Ich habe den Schluss gezogen: kleinere Spannung → kleinerer Strom → die Abnahme wird immer langsamer.','Ich habe den Unterschied zu „linear“ genannt (linear = konstanter Strom / gleiche Abnahme pro Sekunde).'],
+ x:'Eine gute Begründung ist eine geschlossene Kette. Jeder Schritt braucht einen Grund (eine Formel oder ein Gesetz).'},
+{id:'k2c4',m:'k2',afb:3,t:'Aussage beurteilen: „leer“',type:'mc',q:'Ein Schüler sagt: <i>„Nach zwei Halbwertszeiten ist der Kondensator leer.“</i><br><b>Beurteile</b> die Aussage.',
+ o:['Falsch. Nach zwei Halbwertszeiten ist noch ein Viertel der Spannung da (½ · ½ = ¼). Theoretisch wird der Kondensator nie ganz leer.','Richtig. Nach der ersten Halbwertszeit ist die Hälfte weg, nach der zweiten die andere Hälfte.','Falsch. Der Kondensator ist schon nach einer Halbwertszeit leer.','Richtig, aber nur wenn der Widerstand sehr klein ist.'],
+ x:'In jeder Halbwertszeit halbiert sich der <i>aktuelle</i> Wert: 100 % → 50 % → 25 % → 12,5 % … Praktisch nennt man den Kondensator nach etwa 5τ „leer“ (weniger als 1 %).'},
+{id:'k2c5',m:'k2',afb:3,t:'Messkurve auswerten: Kapazität',type:'num',q:'Aus einer Messkurve liest eine Gruppe die Halbwertszeit T<sub>H</sub> = 3,5 s ab. Der Widerstand ist R = 10 kΩ. Bestimme die Kapazität des Kondensators.',ans:505,tol:0.03,unit:'µF',
+ x:'<span class="f">τ = T<sub>H</sub>/ln 2 = 3,5 s / 0,693 ≈ 5,05 s</span><br><span class="f">C = τ/R = 5,05 s / 10 000 Ω ≈ 5,05·10⁻⁴ F = 505 µF</span><br>Auf dem Kondensator steht „470 µF ± 20 %“ (376 µF bis 564 µF). Das Messergebnis passt zu dieser Angabe.'},
+{id:'k2c6',m:'k2',afb:3,ctx:'Kamerablitz',t:'Blitz schneller laden',type:'mc',q:'Der Kondensator eines Kamerablitzes braucht nach jedem Foto einige Sekunden zum Laden. Die Blitz-Energie soll gleich bleiben. Welche Änderung macht das Laden schneller?',
+ o:['Einen kleineren Ladewiderstand benutzen (τ = R·C wird kleiner, C und U bleiben gleich).','Einen Kondensator mit größerer Kapazität benutzen.','Einen Kondensator mit kleinerer Kapazität benutzen.','Einen größeren Ladewiderstand benutzen.'],
+ x:'Die Energie <span class="f">W = ½·C·U²</span> hängt nur von C und U ab. Diese Werte dürfen sich nicht ändern. Die Ladezeit hängt von <span class="f">τ = R·C</span> ab. Also muss R kleiner werden. (Eine kleinere Kapazität lädt auch schneller, speichert aber weniger Energie.)'},
+{id:'k2c7',m:'k2',afb:3,ctx:'Defibrillator',t:'Bewerten: Defibrillator an der Schule',type:'open',q:'Ein öffentlicher Defibrillator (AED) kostet etwa 1500 €. Er lädt einen Kondensator auf etwa 1700 V. Das Gerät prüft selbst den Herzrhythmus und gibt nur dann einen Schock ab, wenn er nötig ist.<br><b>Bewerte</b>, ob jede Schule einen solchen Defibrillator haben sollte.',
+ model:'Für einen Defibrillator spricht: Bei einem Herzstillstand zählt jede Minute. Das Gerät kann Leben retten, bevor der Rettungsdienst kommt. Laien können es bedienen, weil es Anweisungen gibt und den Herzrhythmus selbst prüft. Dagegen spricht: Die Kosten (Kauf, Wartung, Batterie) sind hoch und das Gerät wird nur sehr selten gebraucht. Die hohe Spannung (1700 V) ist ein Risiko, aber das Gerät gibt den Schock nur über die Elektroden und nur bei Bedarf ab. Urteil (Beispiel): Ein Menschenleben ist wichtiger als die Kosten. Deshalb sollte jede Schule einen Defibrillator haben, und Lehrkräfte und Schüler sollten die Benutzung üben.',
+ crit:['Ich habe mindestens ein Argument <u>für</u> den Defibrillator genannt (z. B. Zeit, Leben retten, einfache Bedienung).','Ich habe mindestens ein Argument <u>dagegen</u> oder ein Risiko genannt (z. B. Kosten, selten gebraucht, hohe Spannung).','Ich habe physikalisches Wissen benutzt (z. B. Kondensator speichert die Energie, hohe Spannung, kurzer Stromstoß).','Ich habe ein eigenes Urteil formuliert und mit einem Wert begründet (z. B. Gesundheit, Sicherheit, Kosten).'],
+ x:'„Bewerten“ verlangt ein <b>Werturteil</b>: Argumente abwägen und nach Werten entscheiden (z. B. Leben und Gesundheit, Sicherheit, Kosten). Verschiedene Urteile sind möglich – wichtig ist die Begründung.'},
+
+/* ---------- Thema 3: Geladene Teilchen im homogenen Feld ---------- */
+{id:'k3a1',m:'k3',afb:1,ctx:'Oszilloskop',t:'Aufbau der Braun\'schen Röhre',type:'sel',figHtml:TUBE,q:'Das Bild zeigt eine Braun\'sche Röhre (wie in einem alten Oszilloskop). Ordne den Nummern die richtigen Namen zu.',
+ opts:['Glühkathode','Wehneltzylinder','Anode (mit Loch)','Ablenkplatten','Leuchtschirm'],rows:[['Teil 1',0],['Teil 2',1],['Teil 3',2],['Teil 4',3],['Teil 5',4]],
+ x:'Die Glühkathode (1) sendet Elektronen aus. Der Wehneltzylinder (2) bündelt sie zu einem Strahl. Die Anode (3) beschleunigt die Elektronen. Die Ablenkplatten (4) lenken den Strahl ab. Auf dem Leuchtschirm (5) sieht man einen leuchtenden Punkt.'},
+{id:'k3a2',m:'k3',afb:1,t:'Erzeugung des Elektronenstrahls',type:'mc',q:'Wie entstehen die freien Elektronen in der Braun\'schen Röhre?',
+ o:['Ein Draht (Glühkathode) wird geheizt. Dadurch treten Elektronen aus dem Metall aus.','Der Leuchtschirm sendet Elektronen aus, wenn er leuchtet.','Die Ablenkplatten erzeugen Elektronen aus der Luft.','Die Anode sendet Elektronen aus, weil sie positiv ist.'],
+ x:'Das ist der glühelektrische Effekt: Im heißen Metall haben einige Elektronen genug Energie, um das Metall zu verlassen. In der Röhre ist ein Vakuum, damit die Elektronen nicht mit Luftteilchen zusammenstoßen.'},
+{id:'k3a3',m:'k3',afb:1,t:'Energieumwandlung',type:'mc',q:'Ein Elektron wird mit der Beschleunigungsspannung U<sub>B</sub> beschleunigt. Welcher Ansatz (Energieerhaltung) ist richtig?',
+ o:['<span class="f">e·U<sub>B</sub> = ½·m·v²</span>','<span class="f">e·U<sub>B</sub> = m·v</span>','<span class="f">U<sub>B</sub> = ½·m·v²</span>','<span class="f">e/U<sub>B</sub> = ½·m·v²</span>'],
+ x:'Die elektrische (potenzielle) Energie <span class="f">e·U<sub>B</sub></span> wird vollständig in kinetische Energie <span class="f">½·m·v²</span> umgewandelt. Daraus folgt <span class="f">v = √(2·e·U<sub>B</sub>/m)</span>.'},
+{id:'k3a4',m:'k3',afb:1,t:'Richtung der Kraft',type:'mc',q:'In welche Richtung wirkt die elektrische Kraft auf ein <b>Elektron</b> im Feld eines Plattenkondensators?',
+ o:['Zur positiven Platte – also gegen die Richtung der Feldlinien','Zur negativen Platte – also in Richtung der Feldlinien','Parallel zu den Platten','Es wirkt keine Kraft, weil das Feld homogen ist.'],
+ x:'Feldlinien zeigen von Plus nach Minus (Kraftrichtung auf eine <i>positive</i> Ladung). Das Elektron ist negativ: Die Kraft <span class="f">F = e·E</span> zeigt gegen die Feldlinien, zur positiven Platte.'},
+{id:'k3a5',m:'k3',afb:1,t:'Bahnform',type:'mc',figHtml:PATHFIG,q:'Ein Elektron fliegt senkrecht zu den Feldlinien in einen Plattenkondensator. Welche Bahn hat es <b>im</b> Kondensator und <b>hinter</b> dem Kondensator?',
+ o:['Im Kondensator eine Parabel, dahinter eine Gerade','Im Kondensator eine Gerade, dahinter eine Parabel','Im Kondensator ein Kreisbogen, dahinter eine Gerade','Überall eine Parabel'],
+ x:'Im Feld wirkt eine konstante Kraft quer zur Flugrichtung → Parabel (wie beim waagerechten Wurf). Hinter dem Kondensator wirkt keine Kraft mehr → das Elektron fliegt geradeaus weiter (Trägheitsprinzip).'},
+{id:'k3a6',m:'k3',afb:1,t:'Bewegungsarten benennen',type:'sel',q:'Ein Elektron fliegt senkrecht zu den Feldlinien durch einen Plattenkondensator (x-Richtung: parallel zu den Platten, y-Richtung: zur positiven Platte). Benenne die Bewegungsart und den Grund.',
+ opts:['gleichförmig','gleichmäßig beschleunigt','keine Kraft → Trägheitsprinzip','konstante Kraft → Aktionsprinzip (F = m·a)'],
+ rows:[['Bewegung in x-Richtung',0],['Grund für die x-Richtung',2],['Bewegung in y-Richtung',1],['Grund für die y-Richtung',3]],
+ x:'In x-Richtung wirkt keine Kraft: Die Geschwindigkeit v<sub>x</sub> bleibt konstant (Trägheitsprinzip). In y-Richtung wirkt die konstante Kraft <span class="f">F = e·E</span>: Die Beschleunigung <span class="f">a = e·E/m</span> ist konstant (Aktionsprinzip).'},
+{id:'k3a7',m:'k3',afb:1,t:'Feldstärke und Kraft',type:'mc',q:'An einem Plattenkondensator (Abstand d) liegt die Spannung U. Wie groß ist die Kraft auf ein Elektron im Feld?',
+ o:['<span class="f">F = e·U/d</span>','<span class="f">F = e·U·d</span>','<span class="f">F = U/(e·d)</span>','<span class="f">F = e·d/U</span>'],
+ x:'Feldstärke im Plattenkondensator: <span class="f">E = U/d</span>. Kraft auf die Ladung e: <span class="f">F = e·E = e·U/d</span>.'},
+
+{id:'k3b1',m:'k3',afb:2,ctx:'Oszilloskop',t:'Geschwindigkeit der Elektronen',type:'num',q:'In einem Oszilloskop werden Elektronen mit U<sub>B</sub> = 2000 V beschleunigt. Berechne ihre Geschwindigkeit. <span class="mut">(e = 1,602·10⁻¹⁹ C; m<sub>e</sub> = 9,109·10⁻³¹ kg)</span>',ans:2.65,tol:0.02,unit:'· 10⁷ m/s',
+ x:'<span class="f">e·U<sub>B</sub> = ½·m·v²</span> ⇒ <span class="f">v = √(2·e·U<sub>B</sub>/m) = √(2 · 1,602·10⁻¹⁹ · 2000 / 9,109·10⁻³¹) m/s ≈ 2,65·10⁷ m/s</span><br>Das sind etwa 9 % der Lichtgeschwindigkeit.'},
+{id:'k3b2',m:'k3',afb:2,t:'Beschleunigung im Ablenkfeld',type:'num',q:'An den Ablenkplatten (Abstand d = 2,0 cm) liegt die Spannung U<sub>A</sub> = 100 V. Berechne die Beschleunigung eines Elektrons im Feld. <span class="mut">(e = 1,602·10⁻¹⁹ C; m<sub>e</sub> = 9,109·10⁻³¹ kg)</span>',ans:8.79,tol:0.02,unit:'· 10¹⁴ m/s²',
+ x:'<span class="f">E = U<sub>A</sub>/d = 100 V / 0,020 m = 5000 V/m</span><br><span class="f">a = F/m = e·E/m = 1,602·10⁻¹⁹ · 5000 / 9,109·10⁻³¹ m/s² ≈ 8,79·10¹⁴ m/s²</span>'},
+{id:'k3b3',m:'k3',afb:2,ctx:'Oszilloskop',t:'Ablenkung im Kondensator',type:'num',q:'Ein Elektron fliegt mit v = 2,65·10⁷ m/s durch Ablenkplatten der Länge l = 4,0 cm. Die Beschleunigung im Feld ist a = 8,79·10¹⁴ m/s². Berechne die Ablenkung y am Ende der Platten.',ans:1.0,tol:0.04,unit:'mm',
+ x:'Zeit im Feld (gleichförmig in x-Richtung): <span class="f">t = l/v = 0,040 m / 2,65·10⁷ m/s ≈ 1,51·10⁻⁹ s</span><br>Ablenkung (gleichmäßig beschleunigt in y-Richtung): <span class="f">y = ½·a·t² ≈ ½ · 8,79·10¹⁴ · (1,51·10⁻⁹)² m ≈ 1,0·10⁻³ m = 1,0 mm</span>'},
+{id:'k3b4',m:'k3',afb:2,t:'Ablenkung vorhersagen',type:'sel',q:'Für die Ablenkung am Ende der Platten gilt <span class="f">y = U<sub>A</sub>·l² / (4·d·U<sub>B</sub>)</span>. Sage vorher, wie sich die Ablenkung ändert.',
+ opts:['wird halb so groß','bleibt gleich','wird doppelt so groß','wird viermal so groß'],
+ rows:[['Die Ablenkspannung U<sub>A</sub> wird verdoppelt.',2],['Die Beschleunigungsspannung U<sub>B</sub> wird verdoppelt.',0],['Der Plattenabstand d wird verdoppelt.',0],['Die Plattenlänge l wird verdoppelt.',3]],
+ x:'U<sub>A</sub> doppelt → Kraft doppelt → y doppelt. U<sub>B</sub> doppelt → die Elektronen sind schneller und kürzer im Feld → y halb. d doppelt → Feld halb so stark → y halb. l doppelt → doppelte Zeit im Feld, und y ~ t² → y viermal so groß.'},
+{id:'k3b5',m:'k3',afb:2,t:'Vergleich mit dem waagerechten Wurf',type:'sel',q:'Vergleiche die Bewegung eines Elektrons im Plattenkondensator mit dem waagerechten Wurf eines Balls. Was entspricht sich?',
+ opts:['elektrisches Feld des Kondensators','elektrische Kraft F = e·E','Beschleunigung a = e·E/m','Geschwindigkeit nach der Anode'],
+ rows:[['Gravitationsfeld der Erde',0],['Gewichtskraft F = m·g',1],['Fallbeschleunigung g',2],['Abwurfgeschwindigkeit des Balls',3]],
+ x:'Beide Bewegungen bestehen aus einer gleichförmigen und einer gleichmäßig beschleunigten Teilbewegung. Die Bahn ist eine Parabel. Unterschied: g ist für alle Körper gleich. Die Beschleunigung <span class="f">a = e·E/m</span> hängt von Ladung und Masse des Teilchens und von der Spannung ab.'},
+{id:'k3b6',m:'k3',afb:2,t:'Bewegung parallel zu den Feldlinien',type:'mc',q:'Ein Elektron fliegt <b>in Richtung der Feldlinien</b> in ein homogenes Feld (also auf die negative Platte zu). Wie bewegt es sich?',
+ o:['Es wird gleichmäßig gebremst – wie ein Ball beim senkrechten Wurf nach oben.','Es wird gleichmäßig schneller – wie ein Ball im freien Fall.','Es fliegt gleichförmig weiter.','Es fliegt auf einer Parabel.'],
+ x:'Die Kraft auf das Elektron zeigt gegen die Feldlinien, also gegen die Flugrichtung. Das Elektron wird gleichmäßig gebremst. Es kann umkehren und zurückfliegen – wie ein Ball, der nach oben geworfen wird.'},
+{id:'k3b7',m:'k3',afb:2,t:'Proton und Elektron',type:'mc',q:'Ein Proton und ein Elektron werden jeweils mit der gleichen Spannung U<sub>B</sub> beschleunigt (aus der Ruhe). Was gilt danach? <span class="mut">(Das Proton hat etwa 1836-mal so viel Masse.)</span>',
+ o:['Beide haben die gleiche kinetische Energie, aber das Proton ist viel langsamer.','Beide haben die gleiche Geschwindigkeit.','Das Proton hat mehr kinetische Energie, weil es schwerer ist.','Das Proton ist schneller, weil es positiv geladen ist.'],
+ x:'Beide haben den gleichen Betrag der Ladung e. Also ist <span class="f">E<sub>kin</sub> = e·U<sub>B</sub></span> gleich. Aus <span class="f">v = √(2·e·U<sub>B</sub>/m)</span> folgt: große Masse → kleine Geschwindigkeit. Das Proton ist etwa 43-mal langsamer (√1836 ≈ 43).'},
+
+{id:'k3c1',m:'k3',afb:3,ctx:'Oszilloskop',t:'Aussage beurteilen: schneller = stärker abgelenkt?',type:'mc',q:'Ein Schüler sagt: <i>„Wenn ich die Beschleunigungsspannung größer mache, sind die Elektronen schneller. Dann werden sie im Kondensator stärker abgelenkt.“</i><br><b>Beurteile</b> die Aussage.',
+ o:['Falsch. Schnellere Elektronen sind kürzer im Feld. Die Kraft ist gleich, aber sie wirkt kürzer: Die Ablenkung wird kleiner (y ~ 1/U<sub>B</sub>).','Richtig. Schnellere Elektronen haben mehr Energie und werden deshalb stärker abgelenkt.','Falsch. Die Ablenkung hängt gar nicht von der Beschleunigungsspannung ab.','Richtig. Die Kraft im Kondensator wird größer, wenn die Elektronen schneller sind.'],
+ x:'Die elektrische Kraft <span class="f">F = e·U<sub>A</sub>/d</span> hängt nicht von der Geschwindigkeit ab. Aber die Zeit im Feld <span class="f">t = l/v</span> wird kleiner. Wegen <span class="f">y = ½·a·t²</span> wird die Ablenkung kleiner. Doppelte U<sub>B</sub> → halbe Ablenkung.'},
+{id:'k3c2',m:'k3',afb:3,t:'Formel für die Ablenkung herleiten',type:'order',q:'<b>Leite</b> die Formel <span class="f">y = U<sub>A</sub>·l²/(4·d·U<sub>B</sub>)</span> <b>her</b>: Bringe die Schritte in eine sinnvolle Reihenfolge. <span class="mut">(Die ersten drei Schritte sind Vorbereitung; ihre Reihenfolge untereinander ist egal.)</span>',
+ items:['Energieerhaltung bei der Beschleunigung: e·U<sub>B</sub> = ½·m·v²  ⇒  v² = 2·e·U<sub>B</sub>/m','Zeit im Kondensator (gleichförmig in x-Richtung): t = l/v','Beschleunigung in y-Richtung (Aktionsprinzip): a = F/m = e·U<sub>A</sub>/(m·d)','Ablenkung (gleichmäßig beschleunigt): y = ½·a·t² = e·U<sub>A</sub>·l²/(2·m·d·v²)','v² einsetzen und kürzen: y = U<sub>A</sub>·l²/(4·d·U<sub>B</sub>)'],
+ rank:[0,0,0,1,2],
+ x:'Die Idee: Zwei unabhängige Teilbewegungen. Aus der x-Richtung bekommt man die Zeit, aus der y-Richtung die Ablenkung. Am Ende kürzen sich e und m heraus!'},
+{id:'k3c3',m:'k3',afb:3,t:'Protonen statt Elektronen',type:'mc',q:'In der Formel <span class="f">y = U<sub>A</sub>·l²/(4·d·U<sub>B</sub>)</span> kommen Ladung und Masse nicht vor. Man benutzt jetzt Protonen statt Elektronen (gleiche Spannungen; die Beschleunigungsspannung wird umgepolt). Was folgt?',
+ o:['Die Ablenkung ist gleich groß, aber sie geht in die andere Richtung (zur negativen Platte).','Die Protonen werden viel weniger abgelenkt, weil sie schwerer sind.','Die Protonen werden stärker abgelenkt, weil sie langsamer sind.','Die Protonen werden gar nicht abgelenkt.'],
+ x:'Protonen sind schwerer: Sie werden weniger stark quer beschleunigt. Aber sie sind auch langsamer und bleiben länger im Feld. Beide Effekte gleichen sich genau aus. Nur die Richtung ändert sich, weil die Ladung positiv ist. Folge: Mit elektrischen Feldern allein kann man verschiedene Teilchen so nicht trennen.'},
+{id:'k3c4',m:'k3',afb:3,ctx:'Oszilloskop',t:'Maximale Ablenkspannung',type:'num',q:'Ein Elektronenstrahl (U<sub>B</sub> = 2000 V) tritt genau in der Mitte zwischen zwei Ablenkplatten ein (d = 2,0 cm, l = 4,0 cm). Bestimme die größte Ablenkspannung U<sub>A</sub>, bei der der Strahl die Platte gerade noch nicht trifft. <span class="mut">(Tipp: y = U<sub>A</sub>·l²/(4·d·U<sub>B</sub>))</span>',ans:1000,tol:0.02,unit:'V',
+ x:'Der Strahl darf höchstens <span class="f">y = d/2 = 1,0 cm</span> abgelenkt werden.<br><span class="f">d/2 = U<sub>A</sub>·l²/(4·d·U<sub>B</sub>)</span> ⇒ <span class="f">U<sub>A</sub> = 2·d²·U<sub>B</sub>/l² = 2 · (0,020)² · 2000 / (0,040)² V = 1000 V</span>'},
+{id:'k3c5',m:'k3',afb:3,t:'Erläutern: Bahn hinter dem Kondensator',type:'open',figHtml:PATHFIG,q:'<b>Erläutere</b>, wie sich das Elektron bewegt, nachdem es den Kondensator verlassen hat, und warum der Leuchtpunkt auf dem Schirm deshalb noch weiter von der Mitte entfernt ist.',
+ model:'Hinter dem Kondensator gibt es kein elektrisches Feld mehr. Auf das Elektron wirkt keine Kraft. Nach dem Trägheitsprinzip bewegt es sich gleichförmig und geradlinig weiter. Die Richtung ist die Richtung, die es am Ende des Kondensators hatte (Tangente an die Parabel). Das Elektron hat dort eine Geschwindigkeit in x-Richtung und eine in y-Richtung. Weil es die y-Geschwindigkeit behält, entfernt es sich auf dem Weg zum Schirm immer weiter von der Mittelachse. Je weiter der Schirm entfernt ist, desto größer ist die Ablenkung auf dem Schirm.',
+ crit:['Ich habe geschrieben: Hinter dem Kondensator wirkt keine Kraft (kein Feld).','Ich habe das Trägheitsprinzip genannt: gleichförmige, geradlinige Bewegung.','Ich habe erklärt, dass das Elektron seine y-Geschwindigkeit behält (schräge Gerade / Tangente an die Parabel).','Ich habe gefolgert: Auf dem Weg zum Schirm wird der Abstand zur Mitte größer.'],
+ x:'Die Gesamtablenkung auf dem Schirm besteht aus zwei Teilen: Ablenkung im Kondensator (Parabel) + Ablenkung auf der geraden Strecke danach.'},
+{id:'k3c6',m:'k3',afb:3,ctx:'Oszilloskop',t:'Warum misst ein Oszilloskop Spannungen?',type:'mc',q:'Ein Oszilloskop mit Braun\'scher Röhre zeigt Spannungen als Position eines Leuchtpunkts. Welche Begründung erklärt am besten, warum das funktioniert?',
+ o:['Die Ablenkung ist proportional zur Ablenkspannung (y ~ U<sub>A</sub>). Elektronen haben außerdem eine sehr kleine Masse und folgen auch schnellen Änderungen der Spannung.','Die Ablenkung ist proportional zur Beschleunigungsspannung. Deshalb zeigt der Punkt die Spannung an der Anode.','Der Leuchtschirm leuchtet heller, wenn die Spannung größer ist.','Die Elektronen werden von der Messspannung erzeugt.'],
+ x:'Bei festem U<sub>B</sub>, d und l gilt <span class="f">y ~ U<sub>A</sub></span>: doppelte Spannung → doppelte Ablenkung. So kann man die Skala auf dem Schirm in Volt eichen. Weil Elektronen fast keine Trägheit haben, kann man sehr schnelle Signale sichtbar machen.'},
+{id:'k3c7',m:'k3',afb:3,ctx:'Tintenstrahldrucker',t:'Tintentropfen im Feld',type:'mc',q:'In manchen Industrie-Druckern fliegen geladene Tintentropfen durch einen Plattenkondensator. Alle Tropfen haben die gleiche Masse und die gleiche Geschwindigkeit. Ein Tropfen bekommt die <b>doppelte Ladung</b>. Was passiert mit seiner Ablenkung?',
+ o:['Sie wird doppelt so groß, weil die Kraft F = q·E doppelt so groß ist und die Zeit im Feld gleich bleibt.','Sie bleibt gleich, weil die Ablenkung nie von der Ladung abhängt.','Sie wird viermal so groß, weil y ~ q² gilt.','Sie wird halb so groß, weil der Tropfen stärker gebremst wird.'],
+ x:'Hier sind Masse und Geschwindigkeit fest vorgegeben. Dann gilt <span class="f">y = ½·a·t²</span> mit <span class="f">a = q·E/m</span>: doppelte Ladung → doppelte Beschleunigung → doppelte Ablenkung. So steuert der Drucker, wo der Tropfen auf dem Papier landet. (Anders als in der Braun\'schen Röhre: Dort hängt auch die Geschwindigkeit von der Ladung ab.)'}
+];
+
+/* ============================================================
+   Vokabel-Aufgaben automatisch erzeugen
+   ============================================================ */
+function pick(arr,n,not){const a=arr.filter(x=>x!==not);shuffle(a);return a.slice(0,n);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+VOCAB.forEach((v,i)=>{
+  const same=VOCAB.filter(w=>w[3]===v[3]).map(w=>w[2]);
+  Q.push({id:'v'+i,m:'v1',afb:0,t:'Fachbegriff: '+v[0],type:'mc',q:'Was bedeutet der Fachbegriff <b>'+v[0]+'</b>? <span class="mut">(English: '+v[1]+')</span>',
+    gen:()=>[v[2]].concat(pick(same,3,v[2])),x:'<b>'+v[0]+'</b> (<i>'+v[1]+'</i>): '+v[2]});
+});
+for(let g=0;g<6;g++){const part=VOCAB.filter((v,i)=>i%6===g);
+  Q.push({id:'w'+g,m:'v2',afb:0,t:'Deutsch – Englisch (Gruppe '+(g+1)+')',type:'sel',q:'Ordne jedem deutschen Fachbegriff die englische Übersetzung zu.',
+    opts:part.map(v=>v[1]),shuf:true,rows:part.map((v,i)=>[v[0],i]),x:part.map(v=>'<b>'+v[0]+'</b> = '+v[1]).join(' · ')});}
+for(let g=0;g<2;g++){const part=SYMS.slice(g*5,g*5+5);
+  Q.push({id:'s'+g,m:'v3',afb:0,t:'Formelzeichen und Einheiten ('+(g+1)+')',type:'sel',q:'Ordne jeder Größe das richtige Formelzeichen und die Einheit zu.',
+    opts:part.map(v=>v[1]),shuf:true,rows:part.map((v,i)=>[v[0],i]),x:part.map(v=>'<b>'+v[0]+'</b>: '+v[1]).join('<br>')});}
+OPS.forEach((v,i)=>{const all=OPS.map(w=>w[2]);
+  Q.push({id:'o'+i,m:'v4',afb:0,t:'Operator: '+v[0],type:'mc',q:'In einer Aufgabe steht der Operator <b>„'+v[0]+'“</b>. Was musst du tun? <span class="mut">(English: '+v[1]+')</span>',
+    gen:()=>[v[2]].concat(pick(all,3,v[2])),x:'<b>'+v[0]+'</b>: '+v[2]+'<br>Beispiel: <i>'+v[4]+'</i> · meistens Anforderungsbereich '+v[3]});
+});
+
+const MODS=[
+ {id:'v1',part:'A',title:'Fachbegriffe verstehen',sub:'Was bedeutet das Wort?'},
+ {id:'v2',part:'A',title:'Deutsch – Englisch',sub:'Fachbegriffe übersetzen'},
+ {id:'v3',part:'A',title:'Formelzeichen und Einheiten',sub:'Welche Größe hat welches Zeichen?'},
+ {id:'v4',part:'A',title:'Operatoren',sub:'Was verlangt die Aufgabe von mir?'},
+ {id:'k1',afb:1,part:'B',title:'Grundwissen'},{id:'k1',afb:2,part:'B',title:'Anwenden und Rechnen'},{id:'k1',afb:3,part:'B',title:'Begründen, Erläutern, Beurteilen'},
+ {id:'k2',afb:1,part:'C',title:'Grundwissen'},{id:'k2',afb:2,part:'C',title:'Anwenden und Rechnen'},{id:'k2',afb:3,part:'C',title:'Begründen, Beurteilen, Bewerten'},
+ {id:'k3',afb:1,part:'D',title:'Grundwissen'},{id:'k3',afb:2,part:'D',title:'Anwenden und Rechnen'},{id:'k3',afb:3,part:'D',title:'Herleiten, Erläutern, Beurteilen'}
+];
+const PARTS={A:'Teil A – Vokabeln: Fachbegriffe und Operatoren',B:'Teil B – Der Kondensator als Energiespeicher',C:'Teil C – Auf- und Entladung des Kondensators',D:'Teil D – Geladene Teilchen im homogenen elektrischen Feld'};
+const AFBN=['','AFB I','AFB II','AFB III'];
+const QI={};Q.forEach(q=>QI[q.id]=q);
+const maxStars=q=>q.afb||1;
+const modKey=m=>m.id+(m.afb||'');
+const modQs=m=>Q.filter(q=>q.m===m.id&&(m.afb?q.afb===m.afb:true));
+const TOTAL=Q.reduce((s,q)=>s+maxStars(q),0);
+
+/* ============================================================
+   Zustand, Speichern und Laden
+   ============================================================ */
+const APP='k11-klausur02-training',LSK=APP+'-v1';
+let S={app:APP,v:1,name:'',ex:{},free:false,rounds:0,saved:''};
+let dirty=false,view={name:'home'};
+const ex=id=>S.ex[id]||(S.ex[id]={s:0,e:0,d:0});
+function touch(){dirty=true;try{localStorage.setItem(LSK,JSON.stringify(S));}catch(e){}head();}
+function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
+const KEY='Kondensator+Elektronenstrahl/GSIS-K11';
+function encode(obj){const s=JSON.stringify(obj),b=new TextEncoder().encode(s);let bin='';for(let i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]^KEY.charCodeAt(i%KEY.length)^(i*7&255));return 'K11T1:'+hash(s+KEY)+':'+btoa(bin);}
+function decode(txt){const p=txt.trim().split(':');if(p.length!==3||p[0]!=='K11T1')throw new Error('Format');const bin=atob(p[2]),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i)^KEY.charCodeAt(i%KEY.length)^(i*7&255);const s=new TextDecoder().decode(b);if(hash(s+KEY)!==p[1])throw new Error('Prüfsumme');const o=JSON.parse(s);if(o.app!==APP)throw new Error('App');return o;}
+function saveFile(){
+  S.saved=new Date().toISOString();
+  const blob=new Blob([encode(S)],{type:'text/plain'}),a=document.createElement('a');
+  const nm=(S.name||'ohne-Namen').replace(/[^\wäöüÄÖÜß-]+/g,'_');
+  a.href=URL.createObjectURL(blob);a.download='Fortschritt_Physik-K11-Klausur2_'+nm+'_'+S.saved.slice(0,10)+'.txt';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+  dirty=false;try{localStorage.setItem(LSK,JSON.stringify(S));}catch(e){}head();
+}
+function loadFile(file){const r=new FileReader();r.onload=()=>{try{const o=decode(String(r.result));S=Object.assign({app:APP,v:1,name:'',ex:{},free:false,rounds:0,saved:''},o);dirty=false;try{localStorage.setItem(LSK,JSON.stringify(S));}catch(e){}view={name:'home',msg:'Fortschritt geladen ('+(S.name||'ohne Namen')+'). Du kannst jetzt weitermachen.'};render();}catch(e){view={name:'home',msg:'Diese Datei konnte nicht gelesen werden. Bitte wähle eine Fortschritts-Datei, die mit dieser Seite gespeichert wurde.',bad:1};render();}};r.readAsText(file);}
+document.getElementById('fileIn').addEventListener('change',e=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value='';});
+try{const o=JSON.parse(localStorage.getItem(LSK)||'null');if(o&&o.app===APP)S=Object.assign(S,o);}catch(e){}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+
+/* ============================================================
+   Anzeige
+   ============================================================ */
+const app=document.getElementById('app');
+const tot=()=>{let s=0,e=0,d=0;Q.forEach(q=>{const x=S.ex[q.id];if(x){s+=x.s;e+=x.e;d+=x.d?1:0;}});return{s,e,d};};
+const stars=(n,max)=>'<span class="stars" aria-label="'+n+' von '+max+' Sternen">'+'★'.repeat(n)+'<span style="color:#cfd5e2">'+'★'.repeat(max-n)+'</span></span>';
+function head(){const t=tot();document.getElementById('hStars').textContent=t.s;document.getElementById('hMax').textContent='/ '+TOTAL;document.getElementById('hErr').textContent=t.e;
+  document.getElementById('hSave').innerHTML=dirty?'● nicht in Datei gespeichert':(S.saved?'✓ gespeichert':'–');}
+const vocabDone=()=>MODS.filter(m=>m.part==='A').every(m=>modQs(m).every(q=>S.ex[q.id]&&S.ex[q.id].d));
+function render(){head();window.scrollTo(0,0);({home:vHome,run:vRun,result:vResult})[view.name]();}
+
+function vHome(){
+  const t=tot(),unlocked=S.free||vocabDone();
+  let h='';
+  if(view.msg)h+='<div class="'+(view.bad?'fb no':'fb ok')+'">'+view.msg+'</div>';
+  h+='<div class="card"><div class="row"><label for="nm"><b>Dein Name:</b></label><input type="text" id="nm" value="'+(S.name||'').replace(/"/g,'&quot;')+'" placeholder="Vorname Nachname" style="flex:1 1 200px">'
+   +'<button id="bSave" class="pri">💾 Fortschritt speichern (Datei)</button><button id="bLoad">📂 Fortschritt laden</button></div>'
+   +'<p class="sm mut">So geht es: Zuerst trainierst du die <b>Vokabeln</b> (Teil A). Danach kommen die drei Themen der Klausur, jeweils von leicht (AFB I) bis schwer (AFB III). '
+   +'Für jede richtige Aufgabe bekommst du Sterne: AFB I ★, AFB II ★★, AFB III ★★★. Jede Aufgabe hat <b>einen</b> Versuch. Nach jeder Antwort siehst du die Erklärung. '
+   +'Am Ende klickst du auf „Training beenden“. Dann zeigt dir die Seite, welche Aufgaben du wiederholen sollst. '
+   +'<b>Speichere deinen Fortschritt als Datei</b>, bevor du die Seite schließt. Mit „Fortschritt laden“ machst du später weiter.</p>'
+   +'<details><summary>Formeln und Konstanten</summary><div class="sm" style="columns:2 260px;margin-top:6px">'
+   +'<p><span class="f">C = Q/U</span> · <span class="f">C = ε₀·εᵣ·A/d</span><br><span class="f">W = ½·C·U² = ½·Q·U</span><br><span class="f">E = U/d</span> · <span class="f">F = q·E</span></p>'
+   +'<p><span class="f">τ = R·C</span> · <span class="f">T<sub>H</sub> = τ·ln 2</span><br>Entladen: <span class="f">U(t) = U₀·e<sup>−t/τ</sup></span><br>Aufladen: <span class="f">U(t) = U₀·(1 − e<sup>−t/τ</sup>)</span></p>'
+   +'<p><span class="f">e·U<sub>B</sub> = ½·m·v²</span><br><span class="f">y = ½·a·t²</span>, <span class="f">t = l/v</span>, <span class="f">a = e·U<sub>A</sub>/(m·d)</span></p>'
+   +'<p>e = 1,602·10⁻¹⁹ C<br>m<sub>e</sub> = 9,109·10⁻³¹ kg<br>ε₀ = 8,854·10⁻¹² As/(Vm)</p></div></details></div>';
+  let last='';
+  MODS.forEach((m,i)=>{
+    if(m.part!==last){if(last)h+='</div>';last=m.part;h+='<h2>'+PARTS[m.part]+'</h2>';
+      if(m.part==='B'&&!unlocked)h+='<div class="note">🔒 Die Teile B, C und D öffnen sich, wenn du alle Vokabel-Aufgaben aus Teil A einmal bearbeitet hast. <button class="lnk" id="bFree">Reihenfolge freigeben (für Lehrkräfte)</button></div>';
+      h+='<div class="grid">';}
+    const qs=modQs(m),done=qs.filter(q=>S.ex[q.id]&&S.ex[q.id].d).length,st=qs.reduce((s,q)=>s+(S.ex[q.id]?S.ex[q.id].s:0),0),mx=qs.reduce((s,q)=>s+maxStars(q),0),er=qs.reduce((s,q)=>s+(S.ex[q.id]?S.ex[q.id].e:0),0);
+    const lock=m.part!=='A'&&!unlocked;
+    h+='<div class="card mod'+(lock?' locked':'')+'" style="margin:0"><div>'+(m.afb?'<span class="badge a'+m.afb+'">'+AFBN[m.afb]+'</span>':'<span class="badge">Vokabeln</span>')+'</div><h3>'+m.title+'</h3>'
+     +(m.sub?'<div class="sm mut">'+m.sub+'</div>':'')
+     +'<div class="bar"><i style="width:'+(100*done/qs.length)+'%"></i></div><div class="sm row" style="justify-content:space-between"><span>'+done+' / '+qs.length+' Aufgaben</span><span><span class="stars">★</span> '+st+' / '+mx+(er?' · <span class="badc">✗ '+er+'</span>':'')+'</span></div>'
+     +'<button data-mod="'+i+'" '+(lock||done===qs.length?'disabled':'')+' class="'+(done===qs.length?'':'pri')+'">'+(lock?'🔒 gesperrt':done===qs.length?'✓ fertig':done?'Weiter':'Start')+'</button></div>';
+  });
+  h+='</div><div class="card" style="margin-top:24px"><div class="row" style="justify-content:space-between"><div><b>Fertig für heute?</b><div class="sm mut">Bisher: '+t.d+' von '+Q.length+' Aufgaben · ⭐ '+t.s+' von '+TOTAL+' · ✗ '+t.e+' Fehler</div></div><button id="bEnd" class="pri">🏁 Training beenden und Auswertung ansehen</button></div></div>'
+   +'<p class="sm mut" style="text-align:center">Hinweis: Der Fortschritt wird zusätzlich im Browser gemerkt. Sicher ist aber nur die gespeicherte Datei. <button class="lnk" id="bReset">Alles zurücksetzen</button></p>';
+  app.innerHTML=h;
+  document.getElementById('nm').addEventListener('input',e=>{S.name=e.target.value;touch();});
+  document.getElementById('bSave').onclick=saveFile;
+  document.getElementById('bLoad').onclick=()=>document.getElementById('fileIn').click();
+  document.getElementById('bEnd').onclick=()=>{view={name:'result'};render();};
+  const bf=document.getElementById('bFree');if(bf)bf.onclick=()=>{S.free=true;touch();view={name:'home'};render();};
+  const br=document.getElementById('bReset');br.onclick=()=>{if(br.dataset.sure){S={app:APP,v:1,name:S.name,ex:{},free:false,rounds:0,saved:''};touch();view={name:'home',msg:'Alles wurde zurückgesetzt.'};render();}else{br.dataset.sure=1;br.textContent='Wirklich alles löschen? Noch einmal klicken.';}};
+  app.querySelectorAll('button[data-mod]').forEach(b=>b.onclick=()=>{const m=MODS[+b.dataset.mod];const ids=modQs(m).filter(q=>!(S.ex[q.id]&&S.ex[q.id].d)).map(q=>q.id);view={name:'run',ids,pos:0,title:(m.afb?PARTS[m.part].replace(/^Teil . – /,'')+' · '+AFBN[m.afb]:m.title),n0:0,ok0:0};render();});
+}
+
+/* ---------- eine Aufgabe ---------- */
+function vRun(){
+  if(view.pos>=view.ids.length){
+    app.innerHTML='<div class="card"><h2 style="margin-top:0">Abschnitt geschafft: '+view.title+'</h2><p>Du hast '+view.ok0+' von '+view.n0+' Aufgaben richtig gelöst.</p>'
+     +(view.ok0<view.n0?'<p class="mut">Die anderen Aufgaben kannst du am Ende wiederholen (🏁 Training beenden).</p>':'<p>Sehr gut – alles richtig! 🎉</p>')
+     +'<div class="row"><button class="pri" id="bHome">Zur Übersicht</button><button id="bSave2">💾 Fortschritt speichern</button></div></div>';
+    document.getElementById('bHome').onclick=()=>{view={name:'home'};render();};document.getElementById('bSave2').onclick=saveFile;return;}
+  const q=QI[view.ids[view.pos]],mx=maxStars(q);
+  let h='<div class="row" style="justify-content:space-between"><button id="bBack">← Übersicht</button><span class="mut sm">'+view.title+' · Aufgabe '+(view.pos+1)+' von '+view.ids.length+'</span></div>'
+   +'<div class="card"><div>'+(q.afb?'<span class="badge a'+q.afb+'">'+AFBN[q.afb]+'</span>':'<span class="badge">Vokabeln</span>')+(q.ctx?'<span class="badge ctx">Anwendung: '+q.ctx+'</span>':'')+' '+stars(0,mx).replace('aria-label','title')+'</div>'
+   +'<p class="q">'+q.q+'</p>'+(q.fig?fig[q.fig]():'')+(q.figHtml||'')+'<div id="inp"></div><div id="act" class="row"><button class="pri" id="bCheck" disabled>Prüfen</button></div><div id="fb"></div></div>';
+  app.innerHTML=h;
+  document.getElementById('bBack').onclick=()=>{view={name:'home'};render();};
+  const inp=document.getElementById('inp'),bC=document.getElementById('bCheck');
+  let judge; // () => {frac, html?}
+  const L='ABCDEF';
+  if(q.type==='mc'||q.type==='mcfig'){
+    let list=q.gen?q.gen():q.o.slice();const correct=list[0];const order=shuffle(list.map((o,i)=>i));let sel=-1;
+    inp.innerHTML='<div class="opts'+(q.type==='mcfig'?' optgrid':'')+'">'+order.map((oi,k)=>'<button class="opt" data-k="'+k+'"><span class="k">'+L[k]+'</span><span>'+(q.type==='mcfig'?fig.mini(list[oi]):list[oi])+'</span></button>').join('')+'</div>';
+    const bs=[...inp.querySelectorAll('.opt')];
+    bs.forEach(b=>b.onclick=()=>{if(judge.done)return;sel=+b.dataset.k;bs.forEach(x=>x.classList.toggle('sel',x===b));bC.disabled=false;});
+    judge=()=>{const ck=order.indexOf(0);bs.forEach((b,k)=>{b.classList.remove('sel');if(k===ck)b.classList.add('good');else if(k===sel)b.classList.add('wrong');b.disabled=true;});return{frac:sel===ck?1:0,html:sel===ck?'':'Richtig ist Antwort <b>'+L[ck]+'</b>.'};};
+    judge.auto=()=>{bs[order.indexOf(0)].click();};
+  }else if(q.type==='num'){
+    inp.innerHTML='<div class="row" style="margin:12px 0"><label for="nv">Ergebnis:</label><input type="text" id="nv" inputmode="decimal" autocomplete="off" style="width:150px"> <b>'+q.unit+'</b></div><div class="sm mut">Rechne auf dem Papier mit Ansatz. Gib hier nur die Zahl ein (Komma oder Punkt).</div>';
+    const nv=document.getElementById('nv');nv.addEventListener('input',()=>{bC.disabled=nv.value.trim()===''});nv.addEventListener('keydown',e=>{if(e.key==='Enter'&&!bC.disabled)bC.click();});
+    judge=()=>{const v=parseFloat(nv.value.trim().replace(/\s/g,'').replace(',','.'));nv.disabled=true;const ok=isFinite(v)&&Math.abs(v-q.ans)<=(q.atol!==undefined?q.atol:Math.abs(q.ans)*q.tol)+1e-12;return{frac:ok?1:0,html:ok?'':'Richtig ist: <b>'+de(q.ans)+' '+q.unit+'</b>.'};};
+    judge.auto=()=>{nv.value=de(q.ans);nv.dispatchEvent(new Event('input'));};
+  }else if(q.type==='sel'){
+    const oo=q.opts.map((o,i)=>i);if(q.shuf)shuffle(oo);
+    inp.innerHTML='<table class="sel">'+q.rows.map((r,i)=>'<tr><td>'+r[0]+'</td><td><select data-i="'+i+'"><option value="">– bitte wählen –</option>'+oo.map(k=>'<option value="'+k+'">'+q.opts[k]+'</option>').join('')+'</select></td><td class="mk"></td></tr>').join('')+'</table>';
+    const ss=[...inp.querySelectorAll('select')];ss.forEach(s=>s.onchange=()=>{bC.disabled=ss.some(x=>x.value==='');});
+    judge=()=>{let ok=0;ss.forEach((s,i)=>{const good=+s.value===q.rows[i][1];if(good)ok++;s.disabled=true;const mk=s.closest('tr').querySelector('.mk');mk.innerHTML=good?'<span class="okc">✓</span>':'<span class="badc">✗</span>';if(!good)s.closest('td').insertAdjacentHTML('beforeend','<div class="sm okc">richtig: '+q.opts[q.rows[i][1]]+'</div>');});return{frac:ok===ss.length?1:0,html:ok===ss.length?'':ok+' von '+ss.length+' Zeilen sind richtig.'};};
+    judge.auto=()=>{ss.forEach((s,i)=>{s.value=q.rows[i][1];});ss[0].onchange();};
+  }else if(q.type==='order'){
+    let ord=shuffle(q.items.map((x,i)=>i));const rk=q.rank||q.items.map((x,i)=>i);
+    if(ord.every((v,i)=>i===0||rk[ord[i-1]]<=rk[v]))ord.reverse();
+    const draw=()=>{inp.innerHTML='<ol class="ord">'+ord.map((oi,k)=>'<li><b>'+(k+1)+'.</b><span class="t">'+q.items[oi]+'</span><button data-u="'+k+'" aria-label="nach oben" '+(k===0?'disabled':'')+'>▲</button><button data-d="'+k+'" aria-label="nach unten" '+(k===ord.length-1?'disabled':'')+'>▼</button></li>').join('')+'</ol>';
+      inp.querySelectorAll('button[data-u]').forEach(b=>b.onclick=()=>{const k=+b.dataset.u;[ord[k-1],ord[k]]=[ord[k],ord[k-1]];draw();});
+      inp.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{const k=+b.dataset.d;[ord[k+1],ord[k]]=[ord[k],ord[k+1]];draw();});bC.disabled=false;};
+    draw();
+    judge=()=>{const ok=ord.every((v,i)=>i===0||rk[ord[i-1]]<=rk[v]);inp.querySelectorAll('button').forEach(b=>b.disabled=true);return{frac:ok?1:0,html:ok?'':'Richtige Reihenfolge:<ol class="tight">'+q.items.map(x=>'<li>'+x+'</li>').join('')+'</ol>'};};
+    judge.auto=()=>{ord=q.items.map((x,i)=>i);draw();};
+  }else if(q.type==='open'){
+    inp.innerHTML='<p class="sm mut">Schreibe deine Antwort in ganzen Sätzen (hier oder auf Papier). Danach vergleichst du sie ehrlich mit der Musterlösung.</p><textarea id="ta" placeholder="Deine Antwort …"></textarea><div id="self"></div>';
+    bC.textContent='Musterlösung zeigen';const ta=document.getElementById('ta');ta.addEventListener('input',()=>{bC.disabled=ta.value.trim().length<15;});
+    let stage=0;
+    judge=()=>{const n=[...document.querySelectorAll('#self input')].filter(c=>c.checked).length;document.querySelectorAll('#self input').forEach(c=>c.disabled=true);return{frac:n/q.crit.length,html:'Du hast '+n+' von '+q.crit.length+' Kriterien erfüllt.',self:1};};
+    judge.pre=()=>{if(stage===0){stage=1;ta.readOnly=true;document.getElementById('self').innerHTML='<div class="expl"><b>Musterlösung:</b><br>'+q.model+'</div><div class="crit" style="margin-top:10px"><b>Selbstkontrolle – was steht in deiner Antwort?</b>'+q.crit.map((c,i)=>'<label><input type="checkbox"> <span>'+c+'</span></label>').join('')+'</div>';bC.textContent='Selbstkontrolle abschließen';return false;}return true;};
+    judge.auto=()=>{ta.value='Automatischer Test der Musterlösung.';ta.dispatchEvent(new Event('input'));bC.click();document.querySelectorAll('#self input').forEach(c=>c.checked=true);};
+  }
+  view.judge=judge;
+  bC.onclick=()=>{
+    if(judge.pre&&!judge.pre())return;
+    if(judge.done)return;judge.done=true;
+    const r=judge(),e=ex(q.id);let got;
+    if(r.frac>=1){got=mx;}else if(r.self&&r.frac>=0.5){got=Math.max(0,mx-1);e.e+=1;}else{got=0;e.e+=1;}
+    e.s=got;e.d=1;view.n0++;if(r.frac>=1)view.ok0++;touch();
+    const good=r.frac>=1;
+    document.getElementById('fb').innerHTML='<div class="fb '+(good?'ok':'no')+'"><h4>'+(good?'✓ Richtig! '+stars(got,mx):(r.self&&got?'Teilweise richtig '+stars(got,mx):'✗ Leider nicht richtig'))+'</h4>'+(r.html?'<div>'+r.html+'</div>':'')+(!good?'<div class="sm">Diese Aufgabe wird am Ende zur Wiederholung empfohlen.</div>':'')+'<div class="expl"><b>Erklärung:</b> '+q.x+'</div></div>';
+    document.getElementById('act').innerHTML='<button class="pri" id="bNext">'+(view.pos+1<view.ids.length?'Weiter →':'Abschnitt beenden')+'</button>';
+    const bn=document.getElementById('bNext');bn.onclick=()=>{view.pos++;render();};bn.focus();
+  };
+}
+
+/* ---------- Auswertung ---------- */
+function vResult(){
+  const t=tot(),redo=Q.filter(q=>S.ex[q.id]&&S.ex[q.id].e>0),open=Q.filter(q=>!(S.ex[q.id]&&S.ex[q.id].d));
+  let h='<div class="row"><button id="bBack">← Übersicht</button></div><div class="card"><h2 style="margin-top:0">Auswertung'+(S.name?' für '+S.name.replace(/</g,'&lt;'):'')+'</h2>'
+   +'<p class="mut sm">'+new Date().toLocaleString('de-DE')+' · Wiederholungsrunden bisher: '+S.rounds+'</p>'
+   +'<p style="font-size:20px">⭐ <b>'+t.s+'</b> von '+TOTAL+' Sternen · ✗ <b>'+t.e+'</b> Fehler · bearbeitet: <b>'+t.d+'</b> von '+Q.length+' Aufgaben</p>'
+   +'<table class="res"><tr><th>Abschnitt</th><th class="n">bearbeitet</th><th class="n">Sterne</th><th class="n">Fehler</th></tr>';
+  MODS.forEach(m=>{const qs=modQs(m),d=qs.filter(q=>S.ex[q.id]&&S.ex[q.id].d).length,st=qs.reduce((s,q)=>s+(S.ex[q.id]?S.ex[q.id].s:0),0),mx=qs.reduce((s,q)=>s+maxStars(q),0),er=qs.reduce((s,q)=>s+(S.ex[q.id]?S.ex[q.id].e:0),0);
+    h+='<tr><td>'+PARTS[m.part].split(' – ')[0]+': '+(m.afb?AFBN[m.afb]+' – ':'')+m.title+'</td><td class="n">'+d+' / '+qs.length+'</td><td class="n">'+st+' / '+mx+'</td><td class="n">'+(er||'–')+'</td></tr>';});
+  h+='</table></div>';
+  if(redo.length){
+    h+='<div class="card"><h3>Empfehlung: Diese '+redo.length+' Aufgaben solltest du wiederholen</h3><p class="sm mut">Bei diesen Aufgaben hattest du einen Fehler. Lies noch einmal die Erklärung im Heft oder frage nach – und versuche es dann erneut.</p>';
+    MODS.forEach(m=>{const qs=modQs(m).filter(q=>redo.includes(q));if(qs.length)h+='<p style="margin-bottom:2px"><b>'+PARTS[m.part].replace(/^Teil . – /,'')+(m.afb?' · '+AFBN[m.afb]:' · '+m.title)+'</b></p><ul class="tight">'+qs.map(q=>'<li>'+q.t+'</li>').join('')+'</ul>';});
+    h+='<div class="note" style="margin:12px 0">Wenn du auf den Knopf klickst, werden die <b>Sterne und Fehler dieser Aufgaben auf null gesetzt</b>. Dann kannst du sie neu lösen und die Sterne wieder sammeln.</div>'
+     +'<div class="row"><button class="pri" id="bRedo">🔁 Zurücksetzen und jetzt wiederholen</button><button id="bRedoL">Zurücksetzen und später wiederholen</button></div></div>';
+  }else if(t.d){h+='<div class="card"><h3>Keine Fehler offen 🎉</h3><p>Du hast alle bearbeiteten Aufgaben richtig gelöst.'+(open.length?' Es fehlen noch '+open.length+' Aufgaben – mach in der Übersicht weiter.':' Du bist gut auf die Klausur vorbereitet!')+'</p></div>';}
+  if(open.length&&redo.length)h+='<div class="card"><b>Noch nicht bearbeitet:</b> '+open.length+' Aufgaben. Du findest sie in der Übersicht.</div>';
+  h+='<div class="card"><div class="row" style="justify-content:space-between"><span><b>Nicht vergessen:</b> Speichere deinen Fortschritt als Datei. Deine Lehrkraft kann einen Screenshot dieser Auswertung verlangen.</span><button class="pri" id="bSave3">💾 Fortschritt speichern (Datei)</button></div></div>';
+  app.innerHTML=h;
+  document.getElementById('bBack').onclick=()=>{view={name:'home'};render();};
+  document.getElementById('bSave3').onclick=saveFile;
+  const reset=()=>{redo.forEach(q=>{S.ex[q.id]={s:0,e:0,d:0};});S.rounds++;touch();return redo.map(q=>q.id);};
+  const b1=document.getElementById('bRedo');if(b1){b1.onclick=()=>{const ids=reset();view={name:'run',ids,pos:0,title:'Wiederholung',n0:0,ok0:0};render();};
+    document.getElementById('bRedoL').onclick=()=>{reset();view={name:'home',msg:'Die Aufgaben mit Fehlern wurden zurückgesetzt. Du findest sie wieder in den Abschnitten der Übersicht.'};render();};}
+}
+render();
+</script>
+</body>
+</html>

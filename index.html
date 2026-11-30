@@ -160,6 +160,65 @@ html:not(.cloud) .cstat{display:none}
 
 <div class="toast" id="toast"></div>
 
+
+<script>
+/* =====================================================================
+   👩‍🏫 LEHRKRAFT-MODUS: Wer mit einem Zugang der Klasse „LK“ angemeldet ist,
+   – bekommt keine 👀-Warnung beim Verlassen der Seite (und es wird nichts gezählt),
+   – kann alle Teile der Seite öffnen (auch Tests und gesperrte Schritte),
+   – sieht bei jeder Aufgabe die richtige Lösung (lila Kasten).
+   ===================================================================== */
+const LK = (function () {
+  const RE = /(^|[^a-z0-9])lk([^a-z0-9]|$)/i;
+  let on = false, wrapped = false;
+  const items = [];
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function wrapAway() {
+    if (wrapped) return; wrapped = true;
+    ['awayStart', 'awayEnd', 'awayAlarm'].forEach(n => {
+      try { const f = window[n]; if (typeof f === 'function') window[n] = function () { if (on) return; return f.apply(this, arguments); }; } catch (e) { }
+    });
+  }
+  function paintOne(x) {
+    let d = null; for (const c of x.el.children) if (c.classList && c.classList.contains('lksol')) d = c;
+    if (!on) { if (d) d.remove(); return; }
+    let t = ''; try { t = x.txt(); } catch (e) { t = ''; }
+    if (t == null || t === '') { if (d) d.remove(); return; }
+    if (!d) { d = document.createElement('div'); d.className = 'lksol'; x.el.appendChild(d); }
+    d.innerHTML = '👩‍🏫 <b>Lösung:</b> ' + (x.html ? t : escH(t));
+  }
+  function paint() { for (let i = items.length - 1; i >= 0; i--) { if (!items[i].el.isConnected) { items.splice(i, 1); continue; } paintOne(items[i]); } }
+  /** el: Element der Aufgabe · txt(): Lösungstext · html: true, wenn txt() HTML liefert */
+  function reg(el, txt, html) { if (!el) return; const x = { el, txt, html: !!html }; items.push(x); if (on) paintOne(x); }
+  function banner() {
+    let b = document.getElementById('lkBanner');
+    if (!on) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.id = 'lkBanner'; b.title = 'Lehrkraft-Modus: Lösungen sichtbar · alles freigeschaltet · keine 👀-Meldung'; b.textContent = '👩‍🏫 Lehrkraft-Modus'; b.onclick = () => b.classList.toggle('lk-open'); document.body.appendChild(b); }
+  }
+  function check() {
+    wrapAway();
+    let u = null; try { u = (typeof Cloud !== 'undefined' && Cloud.active && Cloud.active()) ? Cloud.user() : null; } catch (e) { }
+    const v = !!(u && RE.test(String(u.klasse || '')));
+    if (v === on) return;
+    on = v; document.body.classList.toggle('lk-mode', on); banner();
+    try { const ao = document.getElementById('awayOv'); if (on && ao) ao.remove(); } catch (e) { }
+    try { if (typeof window.LK_ON_CHANGE === 'function') window.LK_ON_CHANGE(on); } catch (e) { }
+    paint();
+  }
+  function boot() {
+    const st = document.createElement('style');
+    st.textContent = `.lksol{margin:8px 0 2px;background:#f3e8ff;border:2px dashed #7c3aed;border-radius:10px;padding:6px 10px;color:#4c1d95;font-size:.95em;line-height:1.45}
+#lkBanner{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:8600;background:#7c3aed;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;font-family:inherit}
+#lkBanner.lk-open::after{content:' · Lösungen sichtbar · alles frei · keine 👀-Meldung'}
+@media print{.lksol,#lkBanner{display:none!important}}`;
+    document.head.appendChild(st);
+    check(); setInterval(check, 1000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
+  return { on: () => on, reg, paint, check };
+})();
+
+</script>
 <script>
 "use strict";
 const CLOUD_ON=(()=>{try{const q=new URLSearchParams(location.search).get('s');if(q&&/^[A-Za-z0-9_-]{20,}$/.test(q))return true;const l=JSON.parse(localStorage.getItem('fs-login')||'null');return !!(l&&l.s);}catch(e){return false}})();
@@ -214,11 +273,11 @@ const SECTIONS = [
 <tr><td><b>Berechnen / Bestimmen</b></td><td>Formel, Einsetzen mit Einheiten, Ergebnis. Bei „Bestimmen“ auch aus Diagramm/Tabelle.</td><td>Rechenweg</td></tr></table>
 <p><b>Bauplan für „Erklären“:</b> ① Was passiert zuerst? (Ursache) ② Was passiert im Atom? (Vorgang, mit Fachbegriffen) ③ Was sieht man deshalb? (Folge = Antwort auf die Frage). <br><b>Regeln:</b> Ein Gedanke pro Satz. Fachbegriff statt Umschreibung. Keine Einleitung, keine Wiederholung der Frage.</p>`,
  items:[
-  {type:"mc", id:"op1", tag:"k", q:"Was verlangt der Operator „Erklären“?", o:["Einen Sachverhalt auf Ursachen und Gesetze zurückführen, sodass der Zusammenhang verständlich wird.","Nur die wichtigen Fachbegriffe aufzählen.","Die eigene Meinung begründet darstellen.","Ein Ergebnis ohne Begründung angeben."], ex:"Erklären = Ursache → Vorgang → Folge. Die Fachbegriffe gehören dazu, reichen aber allein nicht."},
-  {type:"mc", id:"op2", tag:"k", q:"Was verlangt der Operator „Beschreiben“?", o:["Einen Vorgang strukturiert und in Fachsprache wiedergeben.","Den Vorgang mit Ursachen begründen.","Nur eine Skizze zeichnen.","Eine Formel herleiten."], ex:"Beim Beschreiben sagst du, WAS passiert. Das WARUM gehört zum Erklären."},
-  {type:"mc", id:"op3", tag:"k", q:"„Stellen Sie beide Vorgänge in einem Energieniveauschema dar.“ Was musst du tun?", o:["Die Übergänge als Pfeile zwischen den richtigen Energieniveaus einzeichnen (Pfeilrichtung beachten).","Einen Aufsatz über das Bohr'sche Modell schreiben.","Die Energien aller Niveaus berechnen.","Ein Foto eines Spektrums beschreiben."], ex:"Darstellen im Energieniveauschema = Pfeile zeichnen. Absorption: Pfeil nach oben. Emission: Pfeil nach unten."},
+  {type:"mc", id:"op1", tag:"k", q:"Was verlangt der Operator „Erklären“?", o:["Einen Sachverhalt auf Ursachen und Gesetze zurückführen, sodass er verständlich wird.","Die wichtigen Fachbegriffe zum Sachverhalt vollständig und geordnet aufzählen.","Die eigene Meinung zum Sachverhalt mit Argumenten begründet darstellen.","Ein Ergebnis ohne Rechenweg und ohne Begründung kurz angeben."], ex:"Erklären = Ursache → Vorgang → Folge. Die Fachbegriffe gehören dazu, reichen aber allein nicht."},
+  {type:"mc", id:"op2", tag:"k", q:"Was verlangt der Operator „Beschreiben“?", o:["Einen Vorgang strukturiert und in Fachsprache wiedergeben.","Den Vorgang auf seine Ursachen und Gesetze zurückführen.","Den Vorgang nur in einer beschrifteten Skizze zeigen.","Eine Formel für den Vorgang Schritt für Schritt herleiten."], ex:"Beim Beschreiben sagst du, WAS passiert. Das WARUM gehört zum Erklären."},
+  {type:"mc", id:"op3", tag:"k", q:"„Stellen Sie beide Vorgänge in einem Energieniveauschema dar.“ Was musst du tun?", o:["Die Übergänge als Pfeile zwischen den richtigen Energieniveaus einzeichnen (Pfeilrichtung beachten).","Einen ausführlichen Text über das Bohr'sche Modell und seine Grenzen schreiben.","Die Energien aller Niveaus mit der Formel berechnen und in eine Tabelle eintragen.","Ein Foto eines Spektrums genau beschreiben und die Farben benennen."], ex:"Darstellen im Energieniveauschema = Pfeile zeichnen. Absorption: Pfeil nach oben. Emission: Pfeil nach unten."},
   {type:"mc", id:"op4", tag:"k", q:"Welche Antwort passt am besten zum Operator „Nennen“?", o:["Emission, Absorption","Bei der Emission geht das Elektron in ein niedrigeres Niveau über, weil …","Zuerst stoßen Elektronen mit den Atomen zusammen. Dadurch …","Ich denke, dass beide Vorgänge wichtig sind."], ex:"Nennen = kurz aufzählen, ohne Erklärung."},
-  {type:"mc", id:"op5", tag:"k", q:"Was gehört bei „Berechnen“ unbedingt zur Lösung?", o:["Formel, Einsetzen der Werte mit Einheiten und Ergebnis mit Einheit.","Nur das Ergebnis.","Nur die Formel.","Ein Satz, der das Ergebnis kommentiert."], ex:"Ohne Formel und Rechenweg gibt es nur wenige Punkte – auch wenn das Ergebnis stimmt."},
+  {type:"mc", id:"op5", tag:"k", q:"Was gehört bei „Berechnen“ unbedingt zur Lösung?", o:["Formel, Einsetzen der Werte mit Einheiten und Ergebnis mit Einheit.","Nur das Ergebnis mit Einheit, ohne Rechenweg.","Nur die Formel, aus der man das Ergebnis berechnen kann.","Ein ganzer Satz, der das Ergebnis kurz kommentiert."], ex:"Ohne Formel und Rechenweg gibt es nur wenige Punkte – auch wenn das Ergebnis stimmt."},
   {type:"match", id:"op6", tag:"k", q:"Offizielle Operatoren für das Abitur: Ordne jedem Operator die erwartete Leistung zu.", pairs:[
     ["nennen","ohne Erläuterung aufzählen bzw. wiedergeben (AFB I)"],
     ["skizzieren","übersichtlich grafisch darstellen (AFB I)"],
@@ -293,10 +352,10 @@ const SECTIONS = [
  items:[
   {type:"mc", id:"f1", tag:"k", q:"Welche Formulierung ist fachlich richtig und präzise?", o:["Das Elektron geht in ein höheres Energieniveau über.","Das Elektron springt irgendwie nach oben.","Das Atom wird größer und heller.","Das Elektron schluckt Licht und wird schneller."]},
   {type:"mc", id:"f2", tag:"k", q:"Welche Formulierung ist fachlich richtig und präzise?", o:["Beim Übergang in ein niedrigeres Energieniveau wird ein Photon emittiert.","Beim Zurückfallen kommt Licht raus.","Das Atom verbraucht Energie und leuchtet dann.","Das Elektron verliert seine ganze Energie und bleibt stehen."]},
-  {type:"mc", id:"f3", tag:"k", q:"Welcher Satz beschreibt die Photonenenergie korrekt?", o:["Die Energie des Photons ist gleich der Energiedifferenz der beiden Niveaus: E = ΔE = h · f.","Das Photon hat ungefähr so viel Energie wie das Elektron.","Das Photon bekommt die ganze Energie des Atoms.","Die Energie des Photons hängt von der Helligkeit der Lampe ab."]},
-  {type:"mc", id:"f4", tag:"k", q:"Welcher Satz begründet das Linienspektrum korrekt?", o:["Da es nur diskrete Energieniveaus gibt, entstehen nur Photonen bestimmter Energien und damit bestimmter Wellenlängen.","Weil das Gas nur manche Farben mag.","Weil das Licht durch das Glas gefiltert wird.","Weil Wasserstoff ein sehr kleines Atom ist."]},
+  {type:"mc", id:"f3", tag:"k", q:"Welcher Satz beschreibt die Photonenenergie korrekt?", o:["Die Energie des Photons ist gleich der Energiedifferenz der beiden Niveaus: E = ΔE = h · f.","Das Photon hat ungefähr so viel Energie wie das Elektron auf dem höheren Niveau.","Das Photon bekommt die ganze Energie des Atoms, auch die des Grundzustands.","Die Energie des Photons hängt von der Helligkeit der Lampe ab."]},
+  {type:"mc", id:"f4", tag:"k", q:"Welcher Satz begründet das Linienspektrum korrekt?", o:["Es gibt nur diskrete Energieniveaus – also nur Photonen bestimmter Energien und Wellenlängen.","Weil das Gas nur manche Farben durchlässt und die anderen in Wärme umwandelt.","Weil das Licht durch das Glas der Röhre gefiltert wird und nur Linien übrig bleiben.","Weil Wasserstoff ein sehr kleines Atom ist und deshalb nur wenige Farben aussenden kann."]},
   {type:"mc", id:"f5", tag:"k", q:"Welcher Satz beschreibt die Anregung in einer Gasentladungslampe korrekt?", o:["Freie Elektronen stoßen mit den Atomen zusammen und regen sie an.","Der Strom macht das Gas heiß, deshalb leuchtet es.","Die Atome werden durch die Spannung größer.","Die Elektronen der Atome werden durch die Steckdose aufgeladen."]},
-  {type:"mc", id:"f6", tag:"k", q:"Welcher Satz beschreibt ein Absorptionsspektrum korrekt?", o:["Das Gas absorbiert aus dem kontinuierlichen Spektrum genau die Wellenlängen, die es auch emittieren kann. Dort entstehen dunkle Linien.","Das Gas macht das Licht dunkler.","Das Licht wird an den Atomen reflektiert und kommt nicht an.","Die dunklen Linien entstehen durch Schatten der Atomkerne."]},
+  {type:"mc", id:"f6", tag:"k", q:"Welcher Satz beschreibt ein Absorptionsspektrum korrekt?", o:["Das Gas absorbiert aus dem kontinuierlichen Spektrum genau die Wellenlängen, die es emittieren kann.","Das Gas macht das Licht insgesamt dunkler, besonders bei bestimmten Farben.","Das Licht wird an den Atomen reflektiert und kommt deshalb nicht am Schirm an.","Die dunklen Linien entstehen durch die Schatten der Atomkerne im Gas."]},
   {type:"shorten", id:"s1", tag:"k", q:"Frage: „Erklären Sie, wie in einer Wasserstoff-Gasentladungslampe ein Linienspektrum entsteht.“ – Ein Schüler hat diese Antwort geschrieben. Klicke alle Sätze an, die du <b>streichen</b> würdest (überflüssig oder fachlich unbrauchbar).", s:[
     ["Also, eine Gasentladungslampe ist eine Lampe, in der Gas ist und die leuchtet, wenn man sie anschaltet.",0],
     ["In der Lampe stoßen freie Elektronen mit den Wasserstoffatomen zusammen und regen sie an.",1],
@@ -420,16 +479,16 @@ h = 6,626 · 10<sup>−34</sup> J s · c = 2,998 · 10<sup>8</sup> m/s · 1 eV =
 { id:"k7", part:"k", title:"K7 · Wissens-Check", items:[
   {type:"mc", id:"w1", tag:"k", q:"Welcher Übergang im Wasserstoffatom liefert das Photon mit der größten Energie?", o:["n = 2 → n = 1","n = 3 → n = 2","n = 4 → n = 2","n = 6 → n = 2"], ex:"2 → 1: ΔE = 10,2 eV. Alle Übergänge nach n = 2 haben höchstens 3,4 eV."},
   {type:"mc", id:"w2", tag:"k", q:"Welches sichtbare Licht hat die größte Photonenenergie?", o:["violett","rot","gelb","grün"], ex:"Violett hat die kleinste Wellenlänge im Sichtbaren und damit die größte Photonenenergie."},
-  {type:"mc", id:"w3", tag:"k", q:"Was bedeutet der Wert E = 0 eV (n → ∞) im Energieniveauschema des Wasserstoffs?", o:["Das Elektron ist vom Atom getrennt (Ionisierung).","Das Atom ist im Grundzustand.","Das Atom hat keine Masse mehr.","Das Photon hat keine Energie."]},
-  {type:"mc", id:"w4", tag:"k", q:"Warum sind die Energiewerte im Wasserstoffatom negativ?", o:["Das Elektron ist gebunden. Man muss Energie zuführen, um es vom Atom zu trennen.","Das Elektron ist negativ geladen.","Das Atom verliert ständig Energie.","Das ist nur ein Rechenfehler im Modell."]},
+  {type:"mc", id:"w3", tag:"k", q:"Was bedeutet der Wert E = 0 eV (n → ∞) im Energieniveauschema des Wasserstoffs?", o:["Das Elektron ist vom Atom getrennt (Ionisierung).","Das Atom ist im Grundzustand und vollständig stabil.","Das Atom hat seine ganze Masse an das Photon abgegeben.","Das ausgesandte Photon hat überhaupt keine Energie."]},
+  {type:"mc", id:"w4", tag:"k", q:"Warum sind die Energiewerte im Wasserstoffatom negativ?", o:["Das Elektron ist gebunden. Man muss Energie zuführen, um es vom Atom zu trennen.","Das Elektron ist negativ geladen, deshalb ist auch die Energie negativ.","Das Atom verliert ständig Energie und strahlt dabei Licht ab.","Das ist nur ein Rechenfehler im Modell, der keine Bedeutung hat."]},
   {type:"mc", id:"w5", tag:"k", q:"Ein Photon mit 2,55 eV trifft auf ein Wasserstoffatom im Zustand n = 2. Was passiert?", o:["Es wird absorbiert; das Atom geht in den Zustand n = 4 über.","Es wird absorbiert; das Atom geht in den Zustand n = 3 über.","Es wird nicht absorbiert.","Das Atom wird ionisiert."], ex:"E₂ + 2,55 eV = −3,40 eV + 2,55 eV = −0,85 eV = E₄."},
   {type:"mc", id:"w6", tag:"k", q:"Ein Photon mit 5,0 eV trifft auf ein Wasserstoffatom im Grundzustand. Was passiert?", o:["Nichts – es gibt keinen Übergang mit genau 5,0 eV.","Es wird absorbiert; das Atom geht nach n = 2.","Das Atom wird ionisiert.","Das Photon wird halb absorbiert."], ex:"Der kleinste Übergang aus dem Grundzustand braucht 10,2 eV."},
   {type:"mc", id:"w7", tag:"k", q:"Was sind Fraunhofer-Linien?", o:["dunkle Linien im Spektrum der Sonne","helle Linien einer Gasentladungslampe","Linien auf einem optischen Gitter","Feldlinien im Kondensator"]},
-  {type:"mc", id:"w8", tag:"k", q:"Ein Gas absorbiert aus weißem Licht …", o:["genau die Wellenlängen, die es selbst auch emittieren kann.","alle Wellenlängen gleich stark.","nur rotes Licht.","nur Licht, das kürzer als 400 nm ist."]},
+  {type:"mc", id:"w8", tag:"k", q:"Ein Gas absorbiert aus weißem Licht …", o:["genau die Wellenlängen, die es selbst auch emittieren kann.","alle Wellenlängen gleich stark, aber etwas abgeschwächt.","nur rotes Licht, weil es die meiste Energie hat.","nur Licht, das kürzer als 400 nm ist."]},
   {type:"mc", id:"w9", tag:"k", q:"Was zeigt das Spektrum einer Wasserstoff-Gasentladungslampe im sichtbaren Bereich?", o:["vier farbige Linien","ein kontinuierliches Spektrum","nur eine gelbe Linie","dunkle Linien auf farbigem Hintergrund"]},
   {type:"mc", id:"w10", tag:"x", q:"In welchem Bereich liegt die Lyman-Serie (alle Übergänge enden bei n = 1)?", o:["Ultraviolett","Infrarot","sichtbares Licht","Radiowellen"]},
   {type:"mc", id:"w11", tag:"x", q:"In welchem Bereich liegt die Paschen-Serie (alle Übergänge enden bei n = 3)?", o:["Infrarot","Ultraviolett","sichtbares Licht","Röntgenstrahlung"]},
-  {type:"mc", id:"w12", tag:"x", q:"Eine Natriumdampflampe leuchtet gelb. Was gilt für ihr Spektrum?", o:["Es ist ein Linienspektrum mit einer sehr hellen gelben Doppellinie bei etwa 589 nm.","Es ist ein kontinuierliches Spektrum.","Es enthält alle Linien des Wasserstoffs.","Es enthält nur ultraviolette Strahlung."]},
+  {type:"mc", id:"w12", tag:"x", q:"Eine Natriumdampflampe leuchtet gelb. Was gilt für ihr Spektrum?", o:["Es ist ein Linienspektrum mit einer sehr hellen gelben Doppellinie bei etwa 589 nm.","Es ist ein kontinuierliches Spektrum mit allen Farben von Rot bis Violett.","Es enthält alle Linien des Wasserstoffs und zusätzlich eine gelbe Linie.","Es enthält nur ultraviolette Strahlung, die man mit dem Auge nicht sieht."]},
 ]},
 
 /* ---------------------------- PROBEABITUR ---------------------------- */
@@ -528,7 +587,7 @@ h = 6,626 · 10<sup>−34</sup> J s · c = 2,998 · 10<sup>8</sup> m/s · 1 eV =
   {type:"num", id:"pc6", tag:"k", q:"Der Kondensator (C = 470 µF) wird über R = 22 kΩ entladen. Berechne die Zeitkonstante τ.", a:10.34, unit:"s", sol:"τ = R · C = 22·10³ Ω · 470·10⁻⁶ F ≈ 10,3 s"},
   {type:"num", id:"pc7", tag:"k", q:"Berechne die Halbwertszeit für τ = 10,3 s.", a:7.14, unit:"s", sol:"T½ = τ · ln 2 = 10,3 s · 0,693 ≈ 7,1 s"},
   {type:"num", id:"pc8", tag:"k", q:"Zu Beginn der Entladung beträgt I₀ = 2,0 mA. Wie groß ist I nach drei Halbwertszeiten?", a:0.25, unit:"mA", sol:"Nach jeder Halbwertszeit halbiert sich I: 2,0 → 1,0 → 0,5 → 0,25 mA"},
-  {type:"mc", id:"pc9", tag:"k", q:"Wie bestimmt man aus einem I(t)-Diagramm die Halbwertszeit?", o:["Man liest ab, nach welcher Zeit I auf die Hälfte gefallen ist – an mehreren Stellen, um zu prüfen, ob sie gleich bleibt.","Man liest die Zeit ab, bei der I = 0 ist.","Man teilt die Gesamtzeit durch 2.","Man misst die Steigung am Anfang."]},
+  {type:"mc", id:"pc9", tag:"k", q:"Wie bestimmt man aus einem I(t)-Diagramm die Halbwertszeit?", o:["Man liest ab, nach welcher Zeit I auf die Hälfte gefallen ist – an mehreren Stellen zur Kontrolle.","Man liest die Zeit ab, bei der die Stromstärke I genau auf null gefallen ist.","Man teilt die gesamte Messzeit durch 2, weil die Kurve symmetrisch ist.","Man misst die Steigung der Kurve am Anfang und bildet den Kehrwert."]},
   {type:"cloze", id:"pc10", tag:"k", q:"Entladung – wähle die passenden Wörter.", text:"Beim Entladen über einen Widerstand nimmt die Stromstärke {{exponentiell|linear}} ab. Nach jeder {{Halbwertszeit|Periodendauer}} hat sich die Stromstärke {{halbiert|verdoppelt}}. Die Zeitkonstante ist τ = {{R · C|R / C|C / R}}. Ein größerer Widerstand bewirkt eine {{langsamere|schnellere}} Entladung."},
   {type:"mc", id:"pc11", tag:"x", q:"Zwischen die Platten wird ein Dielektrikum (z. B. Glas) geschoben. Was passiert mit der Kapazität?", o:["Sie wird größer.","Sie wird kleiner.","Sie bleibt gleich.","Sie wird null."], ex:"C = ε₀ · ε_r · A / d mit ε_r > 1. Grund: Die Moleküle im Dielektrikum werden polarisiert."},
 ]},
@@ -536,16 +595,16 @@ h = 6,626 · 10<sup>−34</sup> J s · c = 2,998 · 10<sup>8</sup> m/s · 1 eV =
 { id:"p2", part:"p", title:"P2 · Elektromagnetische Induktion", intro:`
 <p><b>Formeln:</b> Φ = B · A · U<sub>ind</sub> = −N · ΔΦ / Δt · beim Eintauchen einer Leiterschleife: U<sub>ind</sub> = N · B · b · v · F = N · I · b · B · F<sub>L</sub> = e · v · B</p>`,
  items:[
-  {type:"mc", id:"pi1", tag:"k", q:"Wann wird in einer Spule eine Spannung induziert?", o:["wenn sich der magnetische Fluss durch die Spule ändert","immer, wenn ein Magnet in der Nähe ist","nur, wenn ein Strom in der Spule fließt","wenn die Spule sehr viele Windungen hat"]},
+  {type:"mc", id:"pi1", tag:"k", q:"Wann wird in einer Spule eine Spannung induziert?", o:["wenn sich der magnetische Fluss durch die Spule ändert","immer, wenn ein starker Magnet in der Nähe der Spule ist","nur, wenn in der Spule schon ein Strom fließt","wenn die Spule sehr viele Windungen und einen Eisenkern hat"]},
   {type:"num", id:"pi2", tag:"k", q:"Eine Fläche A = 25 cm² steht senkrecht in einem Magnetfeld mit B = 0,40 T. Berechne den magnetischen Fluss in mWb.", a:1.0, unit:"mWb", sol:"Φ = B · A = 0,40 T · 25·10⁻⁴ m² = 1,0·10⁻³ Wb = 1,0 mWb"},
   {type:"num", id:"pi3", tag:"k", q:"Eine Spule (N = 100, Breite b = 5,0 cm) taucht mit v = 4,0 cm/s in ein Feld mit B = 0,50 T ein. Berechne U_ind in mV.", a:100, unit:"mV", sol:"U = N · B · b · v = 100 · 0,50 T · 0,050 m · 0,040 m/s = 0,10 V = 100 mV"},
   {type:"mc", id:"pi4", tag:"k", q:"Die Spule befindet sich vollständig im homogenen Magnetfeld und bewegt sich weiter. Wie groß ist U_ind?", o:["0 V, weil sich der Fluss nicht ändert","maximal, weil die ganze Fläche im Feld ist","halb so groß wie beim Eintauchen","negativ, weil die Bewegung weitergeht"]},
   {type:"mc", id:"pi5", tag:"k", q:"Beim Herausziehen hat die Induktionsspannung im Vergleich zum Eintauchen …", o:["das umgekehrte Vorzeichen.","dasselbe Vorzeichen.","den Wert null.","den doppelten Betrag."], ex:"Beim Eintauchen nimmt Φ zu, beim Herausziehen nimmt Φ ab – deshalb ist das Vorzeichen umgekehrt."},
-  {type:"mc", id:"pi6", tag:"k", q:"Was besagt die Lenz'sche Regel?", o:["Der Induktionsstrom ist so gerichtet, dass sein Magnetfeld der Ursache der Induktion entgegenwirkt.","Der Induktionsstrom verstärkt immer die Ursache.","Die Induktionsspannung ist proportional zur Masse.","Der Strom fließt immer von + nach −."]},
-  {type:"mc", id:"pi7", tag:"k", q:"Welche drei Richtungen braucht man für die Drei-Finger-Regel?", o:["Bewegungsrichtung der Ladung (Ursache), Magnetfeldrichtung (Vermittlung), Kraftrichtung (Wirkung)","Spannung, Stromstärke, Widerstand","Masse, Geschwindigkeit, Beschleunigung","Länge, Breite, Höhe der Spule"]},
+  {type:"mc", id:"pi6", tag:"k", q:"Was besagt die Lenz'sche Regel?", o:["Der Induktionsstrom ist so gerichtet, dass sein Magnetfeld der Ursache entgegenwirkt.","Der Induktionsstrom ist immer so gerichtet, dass er die Ursache verstärkt.","Die Induktionsspannung ist proportional zur Masse des bewegten Magneten.","Der Induktionsstrom fließt immer vom Pluspol zum Minuspol der Spule."]},
+  {type:"mc", id:"pi7", tag:"k", q:"Welche drei Richtungen braucht man für die Drei-Finger-Regel?", o:["Bewegungsrichtung der Ladung (Ursache), Magnetfeldrichtung (Vermittlung), Kraftrichtung (Wirkung)","Spannung (Ursache), Stromstärke (Vermittlung), Widerstand (Wirkung) im Leiter","Masse (Ursache), Geschwindigkeit (Vermittlung), Beschleunigung (Wirkung) der Ladung","Länge, Breite und Höhe der Spule in der Reihenfolge der Finger"]},
   {type:"num", id:"pi8", tag:"k", q:"Durch die Spule (N = 100, b = 5,0 cm) fließt I = 50 mA; B = 0,50 T. Berechne die Kraft auf die Spulenseite im Feld.", a:0.125, unit:"N", sol:"F = N · I · b · B = 100 · 0,050 A · 0,050 m · 0,50 T = 0,125 N"},
   {type:"cloze", id:"pi9", tag:"k", q:"Induktion durch Bewegung – wähle die passenden Wörter.", text:"Bewegt man einen Leiter senkrecht zum Magnetfeld, wirkt auf seine {{Leitungselektronen|Atomkerne}} die {{Lorentzkraft|Gewichtskraft}}. Die Elektronen werden zu einem Ende des Leiters {{verschoben|vernichtet}}. An diesem Ende entsteht ein {{Elektronenüberschuss|Elektronenmangel}}. Durch diese {{Ladungstrennung|Erwärmung}} entsteht eine Spannung."},
-  {type:"mc", id:"pi10", tag:"x", q:"Wie funktioniert ein Transformator?", o:["Wechselstrom in der Primärspule erzeugt ein sich änderndes Magnetfeld, das in der Sekundärspule eine Spannung induziert.","Elektronen fliegen von der Primärspule in die Sekundärspule.","Die Spulen berühren sich und leiten den Strom weiter.","Der Eisenkern speichert Ladung wie ein Kondensator."]},
+  {type:"mc", id:"pi10", tag:"x", q:"Wie funktioniert ein Transformator?", o:["Wechselstrom in der Primärspule erzeugt ein sich änderndes Feld, das in der Sekundärspule induziert.","Elektronen fliegen durch den Eisenkern von der Primärspule in die Sekundärspule.","Die Spulen berühren sich über den Eisenkern und leiten den Strom so weiter.","Der Eisenkern speichert Ladung wie ein Kondensator."]},
 ]},
 
 { id:"p3", part:"p", title:"P3 · Elektronen in Feldern und als Quantenobjekte", intro:`
@@ -553,14 +612,14 @@ h = 6,626 · 10<sup>−34</sup> J s · c = 2,998 · 10<sup>8</sup> m/s · 1 eV =
  items:[
   {type:"num", id:"pe1", tag:"k", q:"Elektronen werden mit U = 100 V beschleunigt. Berechne ihre Geschwindigkeit.", a:5.93e6, unit:"m/s", sol:"v = √(2 · e · U / m) = √(2 · 1,602·10⁻¹⁹ · 100 / 9,109·10⁻³¹) m/s ≈ 5,93·10⁶ m/s"},
   {type:"num", id:"pe2", tag:"k", q:"Elektronen mit v = 5,93·10⁶ m/s fliegen senkrecht in ein Magnetfeld mit B = 1,0 mT. Berechne den Betrag der Lorentzkraft.", a:9.50e-16, unit:"N", sol:"F = e · v · B = 1,602·10⁻¹⁹ C · 5,93·10⁶ m/s · 1,0·10⁻³ T ≈ 9,5·10⁻¹⁶ N"},
-  {type:"mc", id:"pe3", tag:"k", q:"Warum bewegen sich Elektronen im homogenen Magnetfeld auf einer Kreisbahn?", o:["Die Lorentzkraft steht immer senkrecht zur Geschwindigkeit; sie ändert nur die Richtung, nicht den Betrag der Geschwindigkeit.","Die Lorentzkraft bremst die Elektronen ab.","Die Lorentzkraft zeigt immer in Bewegungsrichtung.","Die Elektronen werden vom Nordpol angezogen."]},
+  {type:"mc", id:"pe3", tag:"k", q:"Warum bewegen sich Elektronen im homogenen Magnetfeld auf einer Kreisbahn?", o:["Die Lorentzkraft steht immer senkrecht zur Geschwindigkeit; sie ändert nur deren Richtung.","Die Lorentzkraft bremst die Elektronen ab, bis sie auf der Kreisbahn stehen bleiben.","Die Lorentzkraft zeigt immer in Bewegungsrichtung und beschleunigt die Elektronen.","Die Elektronen werden vom Nordpol angezogen und kreisen deshalb um ihn."]},
   {type:"mc", id:"pe4", tag:"k", q:"Im Fadenstrahlrohr wird die Flussdichte B vergrößert. Was passiert mit dem Bahnradius?", o:["Er wird kleiner.","Er wird größer.","Er bleibt gleich.","Die Bahn wird zu einer Geraden."]},
   {type:"num", id:"pe5", tag:"k", q:"Berechne die de-Broglie-Wellenlänge von Elektronen, die mit 1,0 kV beschleunigt wurden, in pm.", a:38.8, unit:"pm", sol:"p = √(2 · m · e · U) = √(2 · 9,109·10⁻³¹ · 1,602·10⁻¹⁹ · 1000) ≈ 1,708·10⁻²³ kg m/s; λ = h / p ≈ 3,88·10⁻¹¹ m = 38,8 pm"},
   {type:"mc", id:"pe6", tag:"k", q:"Die Beschleunigungsspannung der Elektronenbeugungsröhre wird erhöht. Was passiert mit den Ringen?", o:["Sie werden kleiner, weil die Wellenlänge kleiner wird.","Sie werden größer, weil die Elektronen schneller sind.","Sie bleiben gleich.","Sie verschwinden."]},
   {type:"cloze", id:"pe7", tag:"k", q:"Bragg-Bedingung – wähle die passenden Wörter.", text:"Die Elektronenwellen werden an den {{Netzebenen|Atomkernen}} des Kristalls reflektiert. Verstärkung ({{konstruktive|destruktive}} Interferenz) gibt es, wenn der Gangunterschied ein {{ganzzahliges Vielfaches|halbzahliges Vielfaches}} der Wellenlänge ist: {{2 d · sin θ = k · λ|d · sin θ = λ / 2}}. Weil die Kristalle im polykristallinen Graphit {{in alle Richtungen|alle gleich}} ausgerichtet sind, entstehen Ringe."},
-  {type:"mc", id:"pe8", tag:"k", q:"Doppelspalt mit einzelnen Elektronen: Was kann man über den Auftreffort eines einzelnen Elektrons sagen?", o:["Man kann ihn nicht vorhersagen – nur die Wahrscheinlichkeit für einen Ort.","Man kann ihn genau berechnen.","Er liegt immer in der Mitte.","Er liegt immer hinter einem der Spalte."]},
+  {type:"mc", id:"pe8", tag:"k", q:"Doppelspalt mit einzelnen Elektronen: Was kann man über den Auftreffort eines einzelnen Elektrons sagen?", o:["Man kann ihn nicht vorhersagen – nur die Wahrscheinlichkeit für einen Ort.","Man kann ihn aus Wellenlänge und Spaltabstand genau berechnen.","Er liegt immer genau in der Mitte des Schirms, im Hauptmaximum.","Er liegt immer direkt hinter einem der beiden Spalte."]},
   {type:"mc", id:"pe9", tag:"k", q:"Welche Beobachtung zeigt die Teilcheneigenschaft von Elektronen?", o:["einzelne, punktförmige Treffer auf dem Schirm","das Streifenmuster nach langer Zeit","die Ringe bei der Elektronenbeugung","die Abhängigkeit der Ringe von der Wellenlänge"]},
-  {type:"mc", id:"pe10", tag:"k", q:"Welche Beobachtung zeigt die Welleneigenschaft von Elektronen?", o:["das Interferenzmuster (Streifen oder Ringe)","einzelne Leuchtpunkte","die Ablenkung im Magnetfeld","die Erwärmung der Anode"]},
+  {type:"mc", id:"pe10", tag:"k", q:"Welche Beobachtung zeigt die Welleneigenschaft von Elektronen?", o:["das Interferenzmuster (Streifen oder Ringe)","einzelne Leuchtpunkte an zufälligen Orten","die Ablenkung im Magnetfeld","die Erwärmung der Anode durch den Strom"]},
 ]},
 
 { id:"p4", part:"p", title:"P4 · Emission und Absorption bei Quecksilber und Wasserstoff", intro:`
@@ -986,6 +1045,7 @@ R.draw = it => {
 /* =====================================================================
    SEITENAUFBAU
    ===================================================================== */
+window.LK_ON_CHANGE = () => { try { render(); } catch (e) { } };
 let TAB = "start";
 const TABS = [["start","Start"],["k","Klausur"],["p","Probeabitur"],["stat","Mein Fortschritt"]];
 function renderTabs(){
@@ -996,12 +1056,29 @@ function renderTabs(){
   });
   if (TAB === "p" && S.mode !== "probe"){ TAB = "start"; render(); }
 }
+
+/* 👩‍🏫 Lösungstext für den Lehrkraft-Modus */
+function lkSol(it){
+  const P = x => typeof plainH === 'function' ? plainH(x) : String(x || '').replace(/<[^>]+>/g, '');
+  const num = v => (typeof sci === 'function' ? sci(v) : String(v));
+  let t = '';
+  if ((it.type === 'mc' || it.type === 'tmc') && it.o) t = P(it.o[0]);
+  else if ((it.type === 'num' || it.type === 'tnum') && it.a != null) t = num(it.a) + ' ' + (it.unit || '');
+  else if (it.type === 'cloze' && it.text) t = P(String(it.text).replace(/\{\{([^}]+)\}\}/g, (m, x) => '[' + x.split('|')[0] + ']'));
+  else if (it.type === 'match' && it.pairs) t = it.pairs.map(p => P(p[0]) + ' → ' + P(p[1])).join(' · ');
+  else if (it.type === 'order' && it.lines) t = it.lines.map((l, i) => (i + 1) + '. ' + P(l)).join('  ');
+  if (it.sol) t = (t ? t + ' — ' : '') + P(it.sol);
+  else if (!t && (it.model || it.muster)) t = P(it.model || it.muster);
+  return t;
+}
 function itemEl(it){
   if (!it.id) return h("div", {cls:"item"}, R[it.type](it));
   const body = R[it.type](it);
-  return h("div", {cls:"item", id:"it_" + it.id},
+  const __e = h("div", {cls:"item", id:"it_" + it.id},
     h("div", {cls:"ihead"}, h("div", {cls:"q"}, tagEl(it), h("span", {html: it.q || ""})), starBadge(it)),
     body);
+  LK.reg(__e, () => lkSol(it));
+  return __e;
 }
 function refreshItem(id){
   const el = document.getElementById("it_" + id); if (!el) return;
